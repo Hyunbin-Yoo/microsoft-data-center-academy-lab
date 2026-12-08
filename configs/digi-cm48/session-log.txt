@@ -1,0 +1,3025 @@
+scp -o Ciphers=+aes128-cbc,3des-cbc -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa /mnt/c/Users/a/Documents/MSDC/80007070_W.bin
+
+scp -o Ciphers=+aes128-cbc,3des-cbc -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o RequiredRSASize=1024 /mnt/c/Users/a/Documents/MSDC/80007070_W.bin root@192.168.0.99:/tmp/
+
+
+scp -o Ciphers=+aes128-cbc,3des-cbc -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o RequiredRSASize=1024 80007070_W.bin root@192.168.0.99:/tmp/
+Bad server host key: Invalid key length
+scp: Connection closed
+
+$ scp -o Ciphers=+aes128-cbc,3des-cbc -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o RequiredRSASize=1024 80007070_W.bin root@192.168.0.99:/usr2/                                                                                                      root@192.168.0.99's password:                                                                                           80007070_W.bin                                                                         34% 2592KB 270.2KB/s   00:18 ETA scp: write remote "/usr2/80007070_W.bin": Failure                                                                       scp: remote fsetstat: Failure                                                                                           scp: failed to upload file 80007070_W.bin to /usr2/
+
+
+ssh -o Ciphers=+aes128-cbc,3des-cbc -o KexAlgorithms=+diffie-hellman-group1-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o RequiredRSASize=1024 root@192.168.0.99
+
+Decommissioned login: admin
+Password:
+Login incorrect
+
+Decommissioned login: root
+Password:
+Login incorrect
+
+Decommissioned login: root
+Password:
+Login incorrect
+
+Decommissioned login: root ^H
+Password:
+
+Login timed out after 60 seconds.
+
+Decommissioned login: root
+Password:
+Login incorrect
+
+Decommissioned login:
+Login timed out after 60 seconds.
+
+Decommissioned login:
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 FAIL , 2 OK
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/4/20026-23:49:19
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+
+
+INIT: version 2.78 booting
+INIT: Entering runlevel: 2
+starting logger...
+(none)
+ADDP starting on eth0 interface
+eth0: config: auto-negotiation on, 100FDX, 100HDXc, 10FDX, 10HDX.
+ADDP: Multicast membership failed. errno = 19
+sh: /proc/sys/kernel/msgmni: No such file or directory
+Starting internet superserver: inetdsh: /proc/sys/net/ipv4/ip_forward: No such file or directory
+.
+Starting GoAhead Web Server: webs.
+
+
+c
+vts starter is running...
+c
+c
+c
+cc
+cStarting SSH Daemon: sshd.
+c
+(none) login: sh: /proc/sys/net/ipv4/tcp_keepalive_time: No such file or directory
+  sh: /proc/sys/net/ipv4/tcp_keepalive_probes: No such file or directory
+                                                                        sh: /proc/sys/net/ipv4/tcp_keepalive_intvl: No such file or directory
+                                                             /usr/local/etc/sshd_config: Not a directory
+                        clustering server daemon is running(pid:55)...
+
+Digi CM 48: System Ready.
+
+(none) login: root
+Password:
+Login incorrect
+
+(none) login: root
+Password:
+Login incorrect
+
+(none) login:
+Login timed out after 60 seconds.
+
+(none) login: root
+Password:
+Login incorrect
+
+r^H^H^H(none) login: ^H^H^H^H^H
+
+Login incorrect
+
+(none) login: root
+Password:
+Login incorrect
+
+(none) login: root
+Password:
+
+Login incorrect
+
+(none) login:
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 FAIL , 2 OK
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/4/20026-23:56:29
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+INIT: Entering runlevel: 2
+^[c^[  ^[^[cstarting logger...
+^@c (none)
+ADDP starting on eth0 interface
+eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+ADDP: Multicast membership failed. errno = 19
+sh: /proc/sys/kernel/msgmni: No such file or directory
+Starting internet superserver: inetdsh: /proc/sys/net/ipv4/ip_forward: No such file or directory
+.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+(none) login: sh: /proc/sys/net/ipv4/tcp_keepalive_time: No such file or directory
+  sh: /proc/sys/net/ipv4/tcp_keepalive_probes: No such file or directory
+                                                                        sh: /proc/sys/net/ipv4/tcp_keepalive_intvl: No such file or directory
+                                                             /usr/local/etc/sshd_config: Not a directory
+                        clustering server daemon is running(pid:55)...
+
+Digi CM 48: System Ready.
+
+(none) login:
+(none) login:
+(none) login: root
+Password:
+Login incorrect
+
+root(none) login:
+Login incorrect
+
+(none) login:
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/20026-0:0:33
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 12/16 files, 25/128 blocks
+Mount User Space(/usr2)
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[55]: starting, version is 3.1.24
+cardmgr[55]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+Decommissioned login: clustering server daemon is running(pid:125)...
+factory reset..!!
+                  shell-init: could not get current directory: No such file or directory
+        /dev/mtdblock4: clean, 12/16 files, 24/128 blocks
+INIT: Switching to runlevel: 6
+Stopping internet superserver: inetd.al
+Unmounting local filesystems... umount2: Device or resource busy
+umount: /initrd: device is busy
+done.
+Rebooting... System halted.
+
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/20026-0:1:45
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 12/16 files, 24/128 blocks
+Mount User Space(/usr2)
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[55]: starting, version is 3.1.24
+cardmgr[55]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+ADDP starting on eth0 interface
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+Digi_CM_Device login: clustering server daemon is running(pid:126)...
+
+Digi CM 48: System Ready.
+root
+Password:
+Login incorrect
+
+Digi_CM_Device login: root
+Password:
+root@Digi_CM_Device:~# set config host name=R3-Digi-CM48
+root@Digi_CM_Device:~# set config eth0 mode=dhcp
+root@Digi_CM_Device:~# apply
+bash: apply: command not found
+root@Digi_CM_Device:~# save
+bash: save: command not found
+root@Digi_CM_Device:~#
+root@Digi_CM_Device:~# ls
+root@Digi_CM_Device:~#
+Display all 227 possibilities? (y or n)
+!                   grep                sed
+.                   gunzip              select
+:                   gzip                sendvtsmail
+[                   halt                set
+[[                  hash                set_ethmode
+]]                  help                sh
+addpd               history             shift
+addpd.sh            hostname            shopt
+alias               id                  shutdown
+applyconf           ide_info            sleep
+ash                 if                  sniff.vts.passer
+autobk              ifconfig            sniff.vts.sshd
+basename            ifdown              sniff.vts.telnetd
+bash                ifup                snmpd
+bg                  in                  snmptrap
+bind                in.telnetd          source
+blinkleds           inetd               ssh
+break               init                sshd
+builtin             insmod              start-stop-daemon
+busybox             iptables            stty
+cardmgr             jobs                su
+case                kill                suspend
+cat                 killall             swapoff
+cd                  killall5            swapon
+chage               ldapsearch          sync
+chgrp               let                 syslogd
+chmod               linkupchecker       sz
+chown               ln                  tail
+clstpwdc            local               tar
+clstpwdd            login               tcpd
+clusterc            logintrap           telinit
+clusterd            logout              telnet
+command             ls                  test
+compgen             lsmod               then
+complete            master.vts.sshd     time
+configmenu          master.vts.telnetd  times
+connect             menu                touch
+continue            mgetty              trap
+cp                  mkdir               true
+date                mkdosfs             tty
+dd                  mke2fs              type
+declare             modprobe            typeset
+df                  more                ulimit
+dgpwrd              mount               umask
+dhcpcd              mount-checker       umount
+dirs                mv                  unalias
+disown              netcx               uname
+dmesg               ntpdate             unset
+do                  passwd              until
+done                pidof               useradd
+du                  ping                userdel
+e2fsck              ping6               userlog-man
+echo                popd                vi
+editconf            portaccessmenu      vts.cport
+elif                portcon             vts.logger
+else                portreset           vts.master
+enable              poweroff            vts.passer
+env                 printf              vts.portmon
+eraseall            ps                  vts.sshd
+esac                pushd               vts.telnetd
+eval                pwd                 vts4800
+exec                radclient           vts4800.console
+exit                radtest             vtsmodem
+export              read                vtsport
+factory_reset       readonly            vtstty
+false               reboot              wait
+fc                  reset               webs
+fg                  return              which
+fi                  rm                  while
+find                rmdir               who
+for                 rmmod               whoami
+free                route               xargs
+fsck                rpcinfo             zcat
+function            run-parts           {
+getopts             saveconf            }
+getty               scp
+root@Digi_CM_Device:~# cd /
+root@Digi_CM_Device:/# ls
+bin     dev     home    lib     proc    sbin    usr     var
+cnf     etc     initrd  mnt     root    tmp     usr2
+root@Digi_CM_Device:/# ls -l
+drwxr-xr-x    1 root     root         2280 Jan  1  1970 bin
+drwxr-xr-x    1 root     root            0 Jan  1  1970 cnf
+drwxr-xr-x    1 root     root         2520 Jan  1  1970 dev
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 etc -> /initrd/etc
+drwxr-xr-x    1 root     root           20 Jan  1  1970 home
+drwxr-xr-x    5 root     root         1024 Jun  5  2007 initrd
+drwxr-xr-x    1 root     root         1012 Jan  1  1970 lib
+drwxr-xr-x    1 root     root           52 Jan  1  1970 mnt
+dr-xr-xr-x  174 root     root            0 Aug  5 00:01 proc
+drwsr--r--    1 root     root           44 Aug  5 00:03 root
+drwxr-xr-x    1 root     root          476 Jan  1  1970 sbin
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 tmp -> /initrd/tmp
+drwxr-xr-x    1 root     root          128 Aug  5 00:01 usr
+drwxr-xr-x    1 root     root            0 Aug  5 00:02 usr2
+lrwxrwxrwx    1 root     root           11 Aug  5 00:02 var -> /initrd/var
+root@Digi_CM_Device:/# hostname R3-Digi-CM48
+root@Digi_CM_Device:/# echo "R3-Digi-CM48" > /etc/hostname
+root@Digi_CM_Device:/# udhcpc -i eth0
+bash: udhcpc: command not found
+root@Digi_CM_Device:/# dhcpcd eth0
+
+
+root@Digi_CM_Device:/# ip addr show eth0
+bash: ip: command not found
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# dhcpcd eth0
+root@Digi_CM_Device:/# ifconfig eth0
+eth0      Link encap:Ethernet  HWaddr XX:XX:XX:XX:XX:XX
+          inet addr:192.168.0.99  Bcast:192.168.0.255  Mask:255.255.255.0
+          inet6 addr: fe80::240:9dff:feaf:c3a0/10 Scope:Link
+          UP BROADCAST NOTRAILERS RUNNING ALLMULTI MULTICAST  MTU:1500  Metric:1
+          RX packets:103 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:16 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:100
+          Base address:0xe00
+
+root@Digi_CM_Device:/# netstat -tuln | grep 22
+bash: netstat: command not found
+root@Digi_CM_Device:/# uname -r
+2.4.2_hhl20
+root@Digi_CM_Device:/# uname -a
+Linux R3-Digi-CM48 2.4.2_hhl20 #820 Wed May 30 02:16:10 KST 2007 ppc unknown
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# route -n
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+192.168.0.0     0.0.0.0         255.255.255.0   U     0      0        0 eth0
+0.0.0.0         192.168.0.1     0.0.0.0         UG    0      0        0 eth0
+root@Digi_CM_Device:/# cat /proc/mounts
+/dev/root.old /initrd ext2 rw 0 0
+/dev/root / cramfs rw 0 0
+proc /proc proc rw 0 0
+devpts /dev/pts devpts rw 0 0
+/dev/mtdblock5 /usr2 jffs2 rw 0 0
+< / -name "cli" -o name "signal*" -o -name "*save*" 2>/dev/null
+< / -name "cli" -o name "signal*" -o -name "*save*" 2>/dev/nul
+bash: /dev/nul: Permission denied
+root@Digi_CM_Device:/# ls /usr2/rc*
+/usr2/rc.user       /usr2/rc.user.old   /usr2/rc.user.old1
+root@Digi_CM_Device:/# cat /usr2/rc.user
+#!/bin/bash
+#
+# rc.user : Sample script file for running user programs at boot time
+#
+
+#PATH=/bin:/usr/bin:/sbin:/usr/sbin
+
+# Add shell command to execute from here
+
+exit 0
+root@Digi_CM_Device:/# ls /usr2/boot
+ls: /usr2/boot: No such file or directory
+root@Digi_CM_Device:/# ls /usr2/boot*
+ls: /usr2/boot*: No such file or directory
+root@Digi_CM_Device:/# ls /usr2/rc*
+/usr2/rc.user       /usr2/rc.user.old   /usr2/rc.user.old1
+root@Digi_CM_Device:/# cat /usr2/rc.user.old
+#!/bin/bash
+#
+# rc.user : Sample script file for running user programs at boot time
+#
+
+#PATH=/bin:/usr/bin:/sbin:/usr/sbin
+
+# Add shell command to execute from here
+
+exit 0
+root@Digi_CM_Device:/# cat /usr2/rc.user.old1
+#!/bin/bash
+#
+# rc.user : Sample script file for running user programs at boot time
+#
+
+#PATH=/bin:/usr/bin:/sbin:/usr/sbin
+
+# Add shell command to execute from here
+
+exit 0
+root@Digi_CM_Device:/# cat /usr2/scr*
+cat: /usr2/scr*: No such file or directory
+root@Digi_CM_Device:/# root@Digi_CM_Device:/# cat /usr2/rc.user.old
+bash: root@Digi_CM_Device:/#: No such file or directory
+
+root@Digi_CM_Device:/# #!/bin/bash
+bash: !/bin/bash: event not found
+root@Digi_CM_Device:/# #
+<.user : Sample script file for running user programs at boot time
+root@Digi_CM_Device:/# #
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# #PATH=/bin:/usr/bin:/sbin:/usr/sbin
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# # Add shell command to execute from here
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# ls
+bin     dev     home    lib     proc    sbin    usr     var
+cnf     etc     initrd  mnt     root    tmp     usr2
+root@Digi_CM_Device:/# cat /etc/issue
+cat: /etc/issue: No such file or directory
+root@Digi_CM_Device:/# cat /tmp/cnf/version
+v1.9.3
+root@Digi_CM_Device:/# ss
+bash: ss: command not found
+root@Digi_CM_Device:/# cp /bin/cl[us]* /usr2
+root@Digi_CM_Device:/# ifconfig
+eth0      Link encap:Ethernet  HWaddr XX:XX:XX:XX:XX:XX
+          inet addr:192.168.0.99  Bcast:192.168.0.255  Mask:255.255.255.0
+          inet6 addr: fe80::240:9dff:feaf:c3a0/10 Scope:Link
+          UP BROADCAST NOTRAILERS RUNNING ALLMULTI MULTICAST  MTU:1500  Metric:1
+          RX packets:9582 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:701 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:2 txqueuelen:100
+          Base address:0xe00
+
+lo        Link encap:Local Loopback
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:16144  Metric:1
+          RX packets:8 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:8 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0
+
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/#
+root@Digi_CM_Device:/# ls
+bin     dev     home    lib     proc    sbin    usr     var
+cnf     etc     initrd  mnt     root    tmp     usr2
+root@Digi_CM_Device:/# ls -l
+drwxr-xr-x    1 root     root         2280 Jan  1  1970 bin
+drwxr-xr-x    1 root     root            0 Jan  1  1970 cnf
+drwxr-xr-x    1 root     root         2520 Jan  1  1970 dev
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 etc -> /initrd/etc
+drwxr-xr-x    1 root     root           20 Jan  1  1970 home
+drwxr-xr-x    5 root     root         1024 Jun  5  2007 initrd
+drwxr-xr-x    1 root     root         1012 Jan  1  1970 lib
+drwxr-xr-x    1 root     root           52 Jan  1  1970 mnt
+dr-xr-xr-x   33 root     root            0 Aug  5 00:01 proc
+drwsr--r--    1 root     root           44 Aug  5 00:03 root
+drwxr-xr-x    1 root     root          476 Jan  1  1970 sbin
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 tmp -> /initrd/tmp
+drwxr-xr-x    1 root     root          128 Aug  5 00:01 usr
+drwxr-xr-x    1 root     root            0 Aug  5 00:02 usr2
+lrwxrwxrwx    1 root     root           11 Aug  5 00:02 var -> /initrd/var
+root@Digi_CM_Device:/# configmenu
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:07:21      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : Digi_CM_Device
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:07:37      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : static IP
+ 2. IP address : 192.168.X.X
+ 3. Subnet mask : <REDACTED>
+ 4. Default gateway : <REDACTED>
+ 5. Use Manual DNS : Enable
+ 6. Primary DNS : 0.0.0.0
+ 7. Secondary DNS : 0.0.0.0
+ 8. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.0.99)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:07:59      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 6
+-------------------------------------------------------------------------------
+ System status & log
+-------------------------------------------------------------------------------
+ Select menu
+ 1. System status
+ 2. System logging
+ 3. User logged on list
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:08:11      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : Digi_CM_Device
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+ Enter Device Name : R3-Digi-CM48
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Disable
+ 2. Date : 08/05/2026
+ 3. Time : 01:08:33
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select NTP server option ( 1 = Enable, 2 = Disable ) : 1
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+ Enter the timezone name : Seoul
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+ Enter the time offset from UTC (-12 - 14) : 9
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 9 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 6
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Standard
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [O]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [R]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [Telnet]
+   a. Stealth Mode  [X]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ -----> 0
+ Select the level of security profile
+ ( 1 = Standard, 2 = Secure )
+ -----> 2
+ The rule has been removed successfully.
+ The rule has been added successfully.
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Secure
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [X]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [X]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [SSH]
+   a. Stealth Mode  [O]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:09:06      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:09:08      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 8
+ Do you want to save changed configurations? (y/n) : y
+.. All parameter saved. Press Any Key..
+
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 10:09:20      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration --> Firmware Upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Firmware Upgrade
+ 2. Automatic firmware and configuration upgrade at boot time : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select the location of the firmware
+ ( 1 = Local Machine, 2 = CF Card )
+ -----> 1
+
+----------------------------------
+ Location : Local Machine
+----------------------------------
+
+ *** Firmware upgrade will RESTART your device. ***
+ Do you want to start firmware upgrade ? (y/n) : y
+ Preparing for firmware upgrade. Wait a moment...
+ Now starting firmware upgrade...
+ Please log out and Do NOT access system.
+ Transfer firmware by zmodem using your terminal application.
+**B01ff000005b157
+Firmware upgrade failed !
+ Now reboot ...
+Restarting system.
+
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/20026-1:31:46
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+tar: Invalid gzip magic
+There is no passwd or shadow file.
+repair ext2 file system on mtdblock4
+mke2fs 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+Filesystem label=
+OS type: Linux
+Block size=1024 (log=0)
+Fragment size=1024 (log=0)
+16 inodes, 128 blocks
+6 blocks (4.69%) reserved for the super user
+First data block=1
+1 block group
+8192 blocks per group, 8192 fragments per group
+16 inodes per group
+
+Writing inode tables: done
+Writing superblocks and filesystem accounting information: done
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 20/128 blocks
+copy default configuration file from default files(/.backupconf)
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 23/128 blocks
+Mount User Space(/usr2)
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[64]: starting, version is 3.1.24
+cardmgr[64]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+ADDP starting on eth0 interface
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+Digi_CM_Device login: clustering server daemon is running(pid:123)...
+root
+Password:
+root@Digi_CM_Device:~# configmenu
+
+Digi CM 48: System Ready.
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:32:53      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 9
+ Are you sure you want to exit from the menu? (y/n) y
+ Bye !
+root@Digi_CM_Device:~# passwd
+Enter new UNIX password:
+Retype new UNIX password:
+Sorry, passwords do not match
+passwd: Authentication information cannot be recovered
+root@Digi_CM_Device:~# passwd
+Enter new UNIX password:
+Retype new UNIX password:
+Sorry, passwords do not match
+passwd: Authentication information cannot be recovered
+root@Digi_CM_Device:~# passwd
+Enter new UNIX password:
+Retype new UNIX password:
+passwd: password updated successfully
+root@Digi_CM_Device:~# configmenu
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:34:22      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 9
+ Are you sure you want to exit from the menu? (y/n) y
+ Bye !
+root@Digi_CM_Device:~# saveconf
+saving config...
+..Done.
+root@Digi_CM_Device:~# configmenu
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:34:43      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : static IP
+ 2. IP address : 192.168.X.X
+ 3. Subnet mask : <REDACTED>
+ 4. Default gateway : <REDACTED>
+ 5. Use Manual DNS : Enable
+ 6. Primary DNS : 0.0.0.0
+ 7. Secondary DNS : 0.0.0.0
+ 8. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:36:16      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 0
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:36:33      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 6
+-------------------------------------------------------------------------------
+ System status & log
+-------------------------------------------------------------------------------
+ Select menu
+ 1. System status
+ 2. System logging
+ 3. User logged on list
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:36:42      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : Digi_CM_Device
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+ Enter Device Name : R3-Digi-CM48
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Disable
+ 2. Date : 08/05/2026
+ 3. Time : 01:36:56
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select NTP server option ( 1 = Enable, 2 = Disable ) : 1
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+ Enter the timezone name : Seoul
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 7
+ Enter the time offset from UTC (-12 - 14) :
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+ Enter the time offset from UTC (-12 - 14) : 9
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 9 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 6
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Standard
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [O]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [R]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [Telnet]
+   a. Stealth Mode  [X]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ -----> 0
+ Select the level of security profile
+ ( 1 = Standard, 2 = Secure )
+ -----> 2
+ The rule has been removed successfully.
+ The rule has been added successfully.
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Secure
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [X]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [X]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [SSH]
+   a. Stealth Mode  [O]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+-------------------------------------------------------------------------------
+ System Administration --> Configuration Management
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Configuration export
+ 2. Configuration import
+ 3. Automatic Backup Configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ System Administration --> User administration
+-------------------------------------------------------------------------------
+ Select menu
+ Current Local Users
+     System admin : admin(CM)
+     Port   admin :
+     Users        :
+
+ 1. Add
+ 2. Remove
+ 3. Edit
+ 4. Unlock
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+ Enter username : admin
+ Select menu to change
+ 1. New name
+ 2. Password
+ 3. Group : System admin
+ 4. Shell Program : Console Configuration Menu
+ 5. SSH public key authentication : Disable
+ ----->
+-------------------------------------------------------------------------------
+ System Administration --> User administration
+-------------------------------------------------------------------------------
+ Select menu
+ Current Local Users
+     System admin : admin(CM)
+     Port   admin :
+     Users        :
+
+ 1. Add
+ 2. Remove
+ 3. Edit
+ 4. Unlock
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 01:37:55      F/W REV.     : v1.9.3
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> b
+ Configuration changed. Save change? (y/n) : y
+.. All parameter saved.
+ System Reboot...
+ Bye !
+       root@Digi_CM_Device:~#
+root@Digi_CM_Device:~#
+root@Digi_CM_Device:~#
+INIT: Switching to runlevel: 6on
+Stopping internet superserver: inetd.al
+Unmounting local filesystems... umount2: Device or resource busy
+umount: /initrd: device is busy
+done.
+Rebooting... System halted.
+
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 747457 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62095 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #820 Wed May 30 02:16:10 KST 2007
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/20026-1:38:28
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 24/128 blocks
+Mount User Space(/usr2)
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[55]: starting, version is 3.1.24
+cardmgr[55]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+R3-Digi-CM48 login: root
+Password: clustering server daemon is running(pid:130)...
+
+Digi CM 48: System Ready.
+
+Login timed out after 60 seconds.
+
+R3-Digi-CM48 login: root
+Password:
+Login incorrect
+
+R3-Digi-CM48 login: root
+Password:
+root@R3-Digi-CM48:~# ls
+root@R3-Digi-CM48:~# ls -l
+<O - http://192.168.0.65:8000/80007070_W.bin | /usr/sbin/
+eraseall            sniff.vts.sshd      userdel
+in.telnetd          sniff.vts.telnetd   vts.sshd
+inetd               sshd                vts.telnetd
+master.vts.sshd     tcpd
+master.vts.telnetd  useradd
+<ttp://192.168.0.65:8000/80007070_W.bin | /usr/sbin/ /usr/sbin/
+bash: wget: command not found
+bash: /usr/sbin/: is a directory
+droot@R3-Digi-CM48:~# eraseall            sniff.vts.sshd      userdel
+eraseall: sniff.vts.sshd: No such file or directory
+root@R3-Digi-CM48:~# in.telnetd          sniff.vts.telnetd   vts.sshd
+in.telnetd: getpeername: Socket operation on non-socket
+root@R3-Digi-CM48:~# inetd               sshd                vts.telnetd
+root@R3-Digi-CM48:~# master.vts.sshd     tcpd
+sshd re-exec requires execution with an absolute path
+root@R3-Digi-CM48:~# find / -name "*flash*"
+/mnt/flash
+find: /proc/8/fd: No such file or directory
+root@R3-Digi-CM48:~# ls /mnt/flash
+root@R3-Digi-CM48:~# ls /mnt/flash -l
+root@R3-Digi-CM48:~# ls -l /mnt/
+drwxr-xr-x    1 root     root            0 Jan  1  1970 flash
+drwxr-xr-x    1 root     root            0 Jan  1  1970 nfs
+drwxr-xr-x    1 root     root            0 Jan  1  1970 nfss
+root@R3-Digi-CM48:~# ls -lt /usr/sbin/
+lrwxrwxrwx    1 root     root           18 Aug  5 11:13 adsl-connect -> /usr2/adsl-connect
+lrwxrwxrwx    1 root     root           16 Aug  5 11:13 adsl-start -> /usr2/adsl-start
+lrwxrwxrwx    1 root     root            8 Aug  5 10:38 sshd -> vts.sshd
+-rwxr-xr-x    1 root     root       506696 Aug  5 10:38 vts.sshd
+-rwxr-xr-x    1 root     root        46728 Aug  5 10:38 inetd
+lrwxrwxrwx    1 root     root           17 Jan  1  1970 adsl-status -> /usr2/adsl-status
+lrwxrwxrwx    1 root     root           15 Jan  1  1970 adsl-stop -> /usr2/adsl-stop
+lrwxrwxrwx    1 root     root           10 Jan  1  1970 cron -> /usr2/cron
+-rwxr-xr-x    1 root     root         5768 Jan  1  1970 eraseall
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 in.telnetd -> vts.telnetd
+lrwxrwxrwx    1 root     root            8 Jan  1  1970 master.vts.sshd -> vts.sshd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 master.vts.telnetd -> vts.telnetd
+lrwxrwxrwx    1 root     root           10 Jan  1  1970 pppd -> /usr2/pppd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 pppoe -> /usr2/pppoe
+lrwxrwxrwx    1 root     root            8 Jan  1  1970 sniff.vts.sshd -> vts.sshd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 sniff.vts.telnetd -> vts.telnetd
+-rwxr-xr-x    1 root     root        17324 Jan  1  1970 tcpd
+-rwxr-xr-x    1 root     root        71684 Jan  1  1970 useradd
+-rwxr-xr-x    1 root     root        48752 Jan  1  1970 userdel
+-rwxr-xr-x    1 root     root       205724 Jan  1  1970 vts.telnetd
+root@R3-Digi-CM48:~# ls -l /usr/sbin/
+lrwxrwxrwx    1 root     root           18 Aug  5 11:13 adsl-connect -> /usr2/adsl-connect
+lrwxrwxrwx    1 root     root           16 Aug  5 11:13 adsl-start -> /usr2/adsl-start
+lrwxrwxrwx    1 root     root           17 Jan  1  1970 adsl-status -> /usr2/adsl-status
+lrwxrwxrwx    1 root     root           15 Jan  1  1970 adsl-stop -> /usr2/adsl-stop
+lrwxrwxrwx    1 root     root           10 Jan  1  1970 cron -> /usr2/cron
+-rwxr-xr-x    1 root     root         5768 Jan  1  1970 eraseall
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 in.telnetd -> vts.telnetd
+-rwxr-xr-x    1 root     root        46728 Aug  5 10:38 inetd
+lrwxrwxrwx    1 root     root            8 Jan  1  1970 master.vts.sshd -> vts.sshd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 master.vts.telnetd -> vts.telnetd
+lrwxrwxrwx    1 root     root           10 Jan  1  1970 pppd -> /usr2/pppd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 pppoe -> /usr2/pppoe
+lrwxrwxrwx    1 root     root            8 Jan  1  1970 sniff.vts.sshd -> vts.sshd
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 sniff.vts.telnetd -> vts.telnetd
+lrwxrwxrwx    1 root     root            8 Aug  5 10:38 sshd -> vts.sshd
+-rwxr-xr-x    1 root     root        17324 Jan  1  1970 tcpd
+-rwxr-xr-x    1 root     root        71684 Jan  1  1970 useradd
+-rwxr-xr-x    1 root     root        48752 Jan  1  1970 userdel
+-rwxr-xr-x    1 root     root       506696 Aug  5 10:38 vts.sshd
+-rwxr-xr-x    1 root     root       205724 Jan  1  1970 vts.telnetd
+root@R3-Digi-CM48:~# which flashw upgrade addpd
+/bin/addpd
+root@R3-Digi-CM48:~# addpd --help
+addpd: invalid option -- -
+addpd usage
+        -v      : Show version and exit.
+        -n      : Do not daemonize
+        -d      : Turn debugging on
+        -i arg  : Run addpd on the 'arg' inteface.
+        -c arg  : Run addpd with the 'arg' cookie.
+root@R3-Digi-CM48:~# addpd.sh --help
+/bin/addpd: invalid option -- -
+/bin/addpd usage
+        -v      : Show version and exit.
+        -n      : Do not daemonize
+        -d      : Turn debugging on
+        -i arg  : Run /bin/addpd on the 'arg' inteface.
+        -c arg  : Run /bin/addpd with the 'arg' cookie.
+root@R3-Digi-CM48:~# 192.168.0.65reboot
+bash: 192.168.0.65reboot: command not found
+root@R3-Digi-CM48:~# reboot
+
+^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[INIT: Sending processes the KILL signa^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[Stopping internet superserver: inetd^[.
+^[^[^[^[^[Unmounting local filesystems... ^[^[umount2: Device or resource busy
+umount: /initrd: device is busy^[^[^[
+done.
+Rebooting... ^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[System halted.
+^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[^[
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 01:54:04 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.3]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 01:54:04 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.3]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 01:54:05 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.3]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 01:54:05 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.3]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ RTC configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Date(mm/dd/yy) : 08/05/26
+ 2. Time(hh:mm:ss) : 01:54:19
+  <ESC> Back, <ENTER> Refresh
+ -----> 2
+ Enter Current Time (hh:mm:ss) : 02:27:40
+press the ENTER key to continue
+-------------------------------------------------------------------------------
+ RTC configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Date(mm/dd/yy) : 08/05/26
+ 2. Time(hh:mm:ss) : 02:27:41
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 02:27:45 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.3]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [10.X.X.X]
+ 3. Server's IP address [10.X.X.X]
+ 4. Firmware File Name [pxelinux.0]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ -----> 2
+ Enter IP address assigned to Ethernet interface : 192.168.0.65
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.65]
+ 3. Server's IP address [10.X.X.X]
+ 4. Firmware File Name [pxelinux.0]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ -----> 2
+ Enter IP address assigned to Ethernet interface : 192.168.0.99
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.99]
+ 3. Server's IP address [10.X.X.X]
+ 4. Firmware File Name [pxelinux.0]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+ Enter Server's IP address : 192.168.0.65
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.99]
+ 3. Server's IP address [192.168.0.65]
+ 4. Firmware File Name [pxelinux.0]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+ Enter Firmware file name : 80007070_W.bin
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.99]
+ 3. Server's IP address [192.168.0.65]
+ 4. Firmware File Name [80007070_W.bin]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.99]
+ 3. Server's IP address [192.168.0.65]
+ 4. Firmware File Name [80007070_W.bin]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+Firmware upgrade cannot be stopped until finished.
+And all configuration parameters are restored to default values.
+Do you really want to start firmware upgrade(y/n)?y
+ARP broadcast 1
+TFTP from server 192.168.0.65; our IP address is 192.168.0.99
+Filename '80007070_W.bin'.
+Load address: 0x100000
+Loading: #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         #################################################################
+         ###
+done
+Bytes transferred = 7668831 (75045f hex)
+
+Erase Flash Sectors 9-20 in Bank # 1
+BLOCK 1 : Copy to Flash... done
+Erase Flash Sectors 25-129 in Bank # 1
+BLOCK 2 : Copy to Flash... done
+Erase Flash Sectors 114-114 in Bank # 2
+BLOCK 3 : Copy to Flash... done
+BLOCK 4 : Erase Flash Sectors 116-117 in Bank # 2
+
+Firmware upgrade is finished successfully.
+-------------------------------------------------------------------------------
+ Firmware upgrade
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Protocol [TFTP]
+ 2. IP address assigned to Ethernet interface [192.168.0.99]
+ 3. Server's IP address [192.168.0.65]
+ 4. Firmware File Name [80007070_W.bin]
+ 5. Start firmware upgrade
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 02:35:08 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.7]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Welcome to Boot Loader Configuration page
+-------------------------------------------------------------------------------
+ Select menu
+ 1. RTC configuration [ Aug 05 2026 - 02:38:49 ]
+ 2. Hardware test
+ 3. Firmware upgrade [S/W Version : v1.9.7]
+ 4. Exit and boot from flash
+ 5. Exit and reboot
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 749546 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62353 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #816 Mon Nov 14 17:10:51 KST 2011
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/2026-2:39:1
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+cramfs: wrong magic
+fatfs: bogus cluster size
+JFFS2: Erase block at 0x00000000 is not formatted. It will be erased
+JFFS2: Erase block at 0x00010000 is not formatted. It will be erased
+There is no configuration file.
+repair ext2 file system on mtdblock4
+mke2fs 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+Filesystem label=
+OS type: Linux
+Block size=1024 (log=0)
+Fragment size=1024 (log=0)
+16 inodes, 128 blocks
+6 blocks (4.69%) reserved for the super user
+First data block=1
+1 block group
+8192 blocks per group, 8192 fragments per group
+16 inodes per group
+
+Writing inode tables: done
+Writing superblocks and filesystem accounting information: done
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 20/128 blocks
+copy default configuration file from default files(/.backupconf)
+There is no .ssh/rc file
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 24/128 blocks
+Mount User Space(/usr2)
+Checks system state ....   finish.
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[68]: starting, version is 3.1.24
+cardmgr[68]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+ADDP starting on eth0 interface
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+clustering server daemon is running(pid:124)...
+
+Digi_CM_Device login: root
+Password:
+You are required to change your password immediately (root enforced)
+Changing password for root
+(current) UNIX password:
+
+Digi CM 48: System Ready.
+
+Authentication failure
+
+Digi_CM_Device login: root
+Password:
+Login incorrect
+
+Digi_CM_Device login: root
+Password:
+Login incorrect
+
+Digi_CM_Device login: root
+Password:
+You are required to change your password immediately (root enforced)
+Changing password for root
+(current) UNIX password:
+Enter new UNIX password:
+Retype new UNIX password:
+root@Digi_CM_Device:~# configmenu
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 02:40:49      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : static IP
+ 2. IP address : 192.168.X.X
+ 3. Subnet mask : <REDACTED>
+ 4. Default gateway : <REDACTED>
+ 5. Use Manual DNS : Enable
+ 6. Primary DNS : 0.0.0.0
+ 7. Secondary DNS : 0.0.0.0
+ 8. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select mode (1 = Static IP, 2 = DHCP, 3 = PPPoE, 0 = Disable)
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 2
+-------------------------------------------------------------------------------
+ Network configuration --> SNMP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Configure the MIB-II System objects
+ 2. Configure the Access control settings
+ 3. Configure the Trap receiver settings
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 8
+-------------------------------------------------------------------------------
+ Network configuration -->  Web server configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Web page refresh rate (for statistics data display) : 10 sec
+ 2. Login Timeout : 60 miniute(s)
+ 3. Upload server certificate
+ 4. Authentication
+ 5. Eliminate root access : No
+ 6. Serial Ports Count on Connection Page : 50
+ 7. Web Applet Option : Built-in with SSH2
+ 8. HTTP  Port : 80
+ 9. HTTPS Port : 443
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+-------------------------------------------------------------------------------
+ Network configuration -->  Web server configuration --> Authentication
+-------------------------------------------------------------------------------
+ 1. Authenticaton Type : Local
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select authentication type.
+   1 = RADIUS,  2 = Local,  3 = RADIUS-Local, 4 = Local-RADIUS
+    5 = TACACS+,   6 = TACACS+-Local,   7 = Local-TACACS+
+    8 = LDAP,      9 = LDAP-Local,      10 = Local-LDAP
+    11 = Kerberos, 12 = Kerberos-Local, 13 = Local-Kerberos
+    14 = RADIUS Down-Local, 15 = LDAP Down-Local, 16 = Custom PAM
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration -->  Web server configuration --> Authentication
+-------------------------------------------------------------------------------
+ 1. Authenticaton Type : Local
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration -->  Web server configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Web page refresh rate (for statistics data display) : 10 sec
+ 2. Login Timeout : 60 miniute(s)
+ 3. Upload server certificate
+ 4. Authentication
+ 5. Eliminate root access : No
+ 6. Serial Ports Count on Connection Page : 50
+ 7. Web Applet Option : Built-in with SSH2
+ 8. HTTP  Port : 80
+ 9. HTTPS Port : 443
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 9
+-------------------------------------------------------------------------------
+ Network configuration -->Ethernet configuration
+-------------------------------------------------------------------------------
+ Select menu
+  1. Ethernet mode : Auto Negotiation
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 02:42:02      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-------------------------------------------------------------------------------
+ Network configuration --> IP configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP mode : DHCP (192.168.X.X)
+ 2. Use Manual DNS : Disable
+ 3. Primary DNS : Auto
+ 4. Secondary DNS : Auto
+ 5. Reuse Old IP At Bootup Time On DHCP Failure : Disable
+ 6. Enable/Disable Secondary IP : Disable
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Network configuration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. IP configuration
+ 2. SNMP configuration
+ 3. Dynamic DNS configuration
+ 4. SMTP configuration
+ 5. IP filtering
+ 6. SYSLOG server configuration
+ 7. NFS server configuration
+ 8. Web server configuration
+ 9. Ethernet configuration
+ a. TCP service configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 02:42:09      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 2
+-------------------------------------------------------------------------------
+ Serial configuration
+-------------------------------------------------------------------------------
+Port#      Title         Mode Dest/AssignedIP Port   Proto   Serial-Settings
+1  Port Title #1          CS  0.0.0.0         7001  Telnet RS232-9600-N-8-1-No
+2  Port Title #2          CS  0.0.0.0         7002  Telnet RS232-9600-N-8-1-No
+3  Port Title #3          CS  0.0.0.0         7003  Telnet RS232-9600-N-8-1-No
+4  Port Title #4          CS  0.0.0.0         7004  Telnet RS232-9600-N-8-1-No
+5  Port Title #5          CS  0.0.0.0         7005  Telnet RS232-9600-N-8-1-No
+6  Port Title #6          CS  0.0.0.0         7006  Telnet RS232-9600-N-8-1-No
+7  Port Title #7          CS  0.0.0.0         7007  Telnet RS232-9600-N-8-1-No
+8  Port Title #8          CS  0.0.0.0         7008  Telnet RS232-9600-N-8-1-No
+9  Port Title #9          CS  0.0.0.0         7009  Telnet RS232-9600-N-8-1-No
+10 Port Title #10         CS  0.0.0.0         7010  Telnet RS232-9600-N-8-1-No
+11 Port Title #11         CS  0.0.0.0         7011  Telnet RS232-9600-N-8-1-No
+12 Port Title #12         CS  0.0.0.0         7012  Telnet RS232-9600-N-8-1-No
+13 Port Title #13         CS  0.0.0.0         7013  Telnet RS232-9600-N-8-1-No
+14 Port Title #14         CS  0.0.0.0         7014  Telnet RS232-9600-N-8-1-No
+15 Port Title #15         CS  0.0.0.0         7015  Telnet RS232-9600-N-8-1-No
+16 Port Title #16         CS  0.0.0.0         7016  Telnet RS232-9600-N-8-1-No
+
+ Enter port number to confiugre
+ ( 0 - all ports, a - add remote port, d - delete remote port )
+  <ESC> Back, <ENTER> More
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 02:42:25      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 7
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : Digi_CM_Device
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+ Enter Device Name : R3-Digi-CM48
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Disable
+ 2. Date : 08/05/2026
+ 3. Time : 02:42:50
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Select NTP server option ( 1 = Enable, 2 = Disable ) : 1
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : UTC
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+ Enter the timezone name : Seoul
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 0 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ -----> 5
+ Enter the time offset from UTC (-12 - 14) : 9
+-------------------------------------------------------------------------------
+ System Administration --> Date and time
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Use NTP : Enable
+ 2. NTP server : Auto
+ 3. NTP update interval : Set Once
+ 4. Timezone : Seoul
+ 5. Time offset from UTC : UTC + 9 hours
+ 6. Daylight Saving Timezone :
+ 7. Daylight Saving Time offset from UTC : UTC + 0 hours
+ 8. Daylight Saving Start option : Date
+ 9. Daylight Saving Start Date : 01/00
+ a. Daylight Saving Start Time : 00:00:00
+ b. Daylight Saving End option : Date
+ c. Daylight Saving End Date : 01/00
+ d. Daylight Saving End Time : 00:00:00
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 6
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Standard
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [O]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [R]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [Telnet]
+   a. Stealth Mode  [X]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ -----> 0
+ Select the level of security profile
+ ( 1 = Standard, 2 = Secure )
+ -----> 2
+ The rule has been removed successfully.
+ The rule has been added successfully.
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Secure
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [X]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [X]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [SSH]
+   a. Stealth Mode  [O]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ -----> P
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile --> Password Security [Secure]
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Minimum password length     : 3
+ 2. Maximum password age        : Disabled
+ 3. Enforce password complexity : Disabled
+ 4. Enforce password history    : Disabled
+ 5. Enforce max password attempts :
+          System Admin [X]   Port Admin [X]   Users [X]
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+ Enter minimum password lenghth (3-255) : 10
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile --> Password Security [Secure]
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Minimum password length     : 10
+ 2. Maximum password age        : Disabled
+ 3. Enforce password complexity : Disabled
+ 4. Enforce password history    : Disabled
+ 5. Enforce max password attempts :
+          System Admin [X]   Port Admin [X]   Users [X]
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration --> Security Profile
+-------------------------------------------------------------------------------
+ Select menu
+
+ 0. Level of Security : Secure
+________________________________________________________________________
+   1. SNMP          [X]       2. ADDP     [X]      3. Telnet    [X]
+   4. SSH           [O]       5. SSH V1   [X]
+   6. HTTP          [X]       7. HTTPS    [O]
+   8. All Ports     [O]       9. Set All Ports To  [SSH]
+   a. Stealth Mode  [O]
+------------------------------------------------------------------------
+
+ P. Password Security
+
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ System Administration
+-------------------------------------------------------------------------------
+ Select menu
+ 1. User Administration
+ 2. Access Lists
+ 3. Device Name : R3-Digi-CM48
+ 4. Date and Time
+ 5. Configuration Management
+ 6. Security Profile
+ 7. Firmware Upgrade
+ 8. CLI Configuration
+  <ESC> Back, <ENTER> Refresh
+ ----->
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 02:43:29      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : Static IP                IP Address   : 192.168.X.X
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> b
+ Configuration changed. Save change? (y/n) : y
+.. All parameter saved.
+ System Reboot...
+ Bye !
+       root@Digi_CM_Device:~#
+INIT: Switching to runlevel: 6on
+Stopping internet superserver: inetd.al
+Set RTC Time to System Time<< Set RTC Time to Current System Time >>
+Current System time (mm/dd/yy-hh:mm:ss) : 8/5/2026-02:43:50
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/2026-2:43:50
+Unmounting local filesystems... umount2: Device or resource busy
+umount: /dev/mtdblock5 busy - remounted read-only
+umount2: Device or resource busy
+umount: /initrd: device is busy
+done.
+Rebooting... System halted.
+
+
+Bootloader(48port) 1.2.1 (Jul 10 2006 - 14:33:43)
+
+CPU      :  XPC855xxZPnnD4 (65 MHz)
+DRAM     :  256 MB
+FLASH    :  16 MB
+PC CARD  :  No card
+EEPROM   :  A Type exist
+PowerInfo:  1 OK , 2 FAIL
+Ethernet :  AUTO-NEGOTIATION
+Autoboot Start:  0
+[Kernel Image]
+   Image Address  : f0020000
+   Data Size      : 749546 Bytes
+   Verifying Checksum ... OK
+[Ram Disk Image]
+   Image Address  : f0eb0000
+   Data Size      : 62353 Bytes
+   Verifying Checksum ... OK
+Linux version 2.4.2_hhl20 (root@MixRedhat71) (gcc version 2.95.3 20010315 (release/MontaVista)) #816 Mon Nov 14 17:10:51 KST 2011
+[... 4 lines of boot/driver output trimmed ...]
+Kernel command line: root=/dev/mtdblock2
+RTC Time(mm/dd/yy-hh:mm:ss) : 8/5/2026-2:44:3
+[... 23 lines of boot/driver output trimmed ...]
+Freeing initrd memory: 4194300k freed
+[... 79 lines of boot/driver output trimmed ...]
+INIT: version 2.78 booting
+e2fsck 1.19, 13-Jul-2000 for EXT2 FS 0.5b, 95/08/09
+/dev/mtdblock4: clean, 11/16 files, 25/128 blocks
+Mount User Space(/usr2)
+Checks system state ....   finish.
+Run user script
+Starting PCMCIA services: cardmgr.
+cardmgr[59]: starting, version is 3.1.24
+cardmgr[59]: watching 1 sockets
+Configuring Ethernet Mode: done.
+Configuring network interfaces: eth0: config: auto-negotiation on, 100FDX, 100HDX, 10FDX, 10HDX.
+done.
+INIT: Entering runlevel: 2
+starting logger...
+Starting internet superserver: inetd.
+Starting GoAhead Web Server: webs.
+vts starter is running...
+Starting SSH Daemon: sshd.
+
+R3-Digi-CM48 login: clustering server daemon is running(pid:115)...
+
+Digi CM 48: System Ready.
+root
+Password:
+Login incorrect
+
+R3-Digi-CM48 login: root
+Password:
+Login incorrect
+
+R3-Digi-CM48 login: root
+Password:
+
+Login incorrect
+
+R3-Digi-CM48 login: root
+Password:
+Login incorrect
+
+R3-Digi-CM48 login: root
+Password:
+You are required to change your password immediately (root enforced)
+Changing password for root
+(current) UNIX password:
+
+Authentication failure
+
+R3-Digi-CM48 login: root
+Password:
+You are required to change your password immediately (root enforced)
+Changing password for root
+(current) UNIX password:
+Enter new UNIX password:
+Retype new UNIX password:
+root@R3-Digi-CM48:~# saveconf
+saving config...
+..Done.
+root@R3-Digi-CM48:~# configmenu
+
+-------------------------------------------------------------------------------
+ Welcome to Digi CM 48 configuration page
+ Current time : 08/05/2026 11:47:06      F/W REV.     : v1.9.7
+ Serial No.   : <REDACTED-SERIAL>                MAC Address  : XX:XX:XX:XX:XX:XX
+ IP mode      : DHCP                     IP Address   : 192.168.0.99
+-------------------------------------------------------------------------------
+ Select menu
+ 1. Network Configuration
+ 2. Serial Port Configuration
+ 3. Clustering Configuration
+ 4. Power Controller
+ 5. PC Card Configuration
+ 6. System Status & Log
+ 7. System Administration
+ 8. Save Changes
+ 9. Exit without Saving
+ a. Exit and Apply Changes
+ b. Exit and Reboot
+ c. Start Device Locating
+  <ENTER> Refresh
+ -----> 2
+-------------------------------------------------------------------------------
+ Serial configuration
+-------------------------------------------------------------------------------
+Port#      Title         Mode Dest/AssignedIP Port   Proto   Serial-Settings
+1  Port Title #1          CS  0.0.0.0         7001  SSH    RS232-9600-N-8-1-No
+2  Port Title #2          CS  0.0.0.0         7002  SSH    RS232-9600-N-8-1-No
+3  Port Title #3          CS  0.0.0.0         7003  SSH    RS232-9600-N-8-1-No
+4  Port Title #4          CS  0.0.0.0         7004  SSH    RS232-9600-N-8-1-No
+5  Port Title #5          CS  0.0.0.0         7005  SSH    RS232-9600-N-8-1-No
+6  Port Title #6          CS  0.0.0.0         7006  SSH    RS232-9600-N-8-1-No
+7  Port Title #7          CS  0.0.0.0         7007  SSH    RS232-9600-N-8-1-No
+8  Port Title #8          CS  0.0.0.0         7008  SSH    RS232-9600-N-8-1-No
+9  Port Title #9          CS  0.0.0.0         7009  SSH    RS232-9600-N-8-1-No
+10 Port Title #10         CS  0.0.0.0         7010  SSH    RS232-9600-N-8-1-No
+11 Port Title #11         CS  0.0.0.0         7011  SSH    RS232-9600-N-8-1-No
+12 Port Title #12         CS  0.0.0.0         7012  SSH    RS232-9600-N-8-1-No
+13 Port Title #13         CS  0.0.0.0         7013  SSH    RS232-9600-N-8-1-No
+14 Port Title #14         CS  0.0.0.0         7014  SSH    RS232-9600-N-8-1-No
+15 Port Title #15         CS  0.0.0.0         7015  SSH    RS232-9600-N-8-1-No
+16 Port Title #16         CS  0.0.0.0         7016  SSH    RS232-9600-N-8-1-No
+
+ Enter port number to confiugre
+ ( 0 - all ports, a - add remote port, d - delete remote port )
+  <ESC> Back, <ENTER> More
+ -----> 0
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports
+-------------------------------------------------------------------------------
+ 1. Enable/Disable Port : Enable
+ 2. Port Title : Port Title
+ 3. Host Mode Configuration
+ 4. Serial Port Parameters
+ 5. Port Logging
+ 6. IP Filtering
+ 7. Authentication
+ 8. User Access Control
+ 9. Alert Configuration
+ 0. Port access menu configuration
+ r. RealPort Support : Disable
+ v. Virtual KVM Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 2
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports --> Port Title
+-------------------------------------------------------------------------------
+ 1. Automatic Detection : Disable
+ 2. Use Detected Port Title : Disable
+ 3. Port Naming Rule : N/A
+ 4. Port Title : Port Title
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports --> Port Title
+-------------------------------------------------------------------------------
+ 1. Automatic Detection : Disable
+ 2. Use Detected Port Title : Disable
+ 3. Port Naming Rule : N/A
+ 4. Port Title : Port Title
+  <ESC> Back, <ENTER> Refresh
+ -----> 3
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports --> Port Title
+-------------------------------------------------------------------------------
+ 1. Automatic Detection : Disable
+ 2. Use Detected Port Title : Disable
+ 3. Port Naming Rule : N/A
+ 4. Port Title : Port Title
+  <ESC> Back, <ENTER> Refresh
+ -----> 4
+ Enter the title of this port
+  ----->
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports --> Port Title
+-------------------------------------------------------------------------------
+ 1. Automatic Detection : Disable
+ 2. Use Detected Port Title : Disable
+ 3. Port Naming Rule : N/A
+ 4. Port Title : Port Title
+  <ESC> Back, <ENTER> Refresh
+ ----->
+-------------------------------------------------------------------------------
+ Serial configuration --> All ports
+-------------------------------------------------------------------------------
+ 1. Enable/Disable Port : Enable
+ 2. Port Title : Port Title
+ 3. Host Mode Configuration
+ 4. Serial Port Parameters
+ 5. Port Logging
+ 6. IP Filtering
+ 7. Authentication
+ 8. User Access Control
+ 9. Alert Configuration
+ 0. Port access menu configuration
+ r. RealPort Support : Disable
+ v. Virtual KVM Configuration
+  <ESC> Back, <ENTER> Refresh
+ -----> 1
+-bash: 1: command not found
+root@R3-Digi-CM48:~# ls
+root@R3-Digi-CM48:~# cd /
+root@R3-Digi-CM48:/# ls -l
+drwxr-xr-x    1 root     root         2316 Jan  1  1970 bin
+drwxr-xr-x    1 root     root            0 Jan  1  1970 cnf
+drwxr-xr-x    1 root     root         2520 Jan  1  1970 dev
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 etc -> /initrd/etc
+drwxr-xr-x    1 root     root           20 Jan  1  1970 home
+drwxr-xr-x    5 root     root         1024 Dec 24  2019 initrd
+drwxr-xr-x    1 root     root         1012 Jan  1  1970 lib
+drwxr-xr-x    1 root     root           52 Jan  1  1970 mnt
+dr-xr-xr-x  178 root     root            0 Aug  5 11:44 proc
+drwsr--r--    1 root     root           44 Aug  5 11:46 root
+drwxr-xr-x    1 root     root          476 Jan  1  1970 sbin
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 tmp -> /initrd/tmp
+drwxr-xr-x    1 root     root          128 Aug  5 11:43 usr
+drwxr-xr-x    1 root     root            0 Aug  5 11:44 usr2
+lrwxrwxrwx    1 root     root           11 Jan  1  1970 var -> /initrd/var
+root@R3-Digi-CM48:/# uname -r
+2.4.2_hhl20
+root@R3-Digi-CM48:/# uname -a
+Linux R3-Digi-CM48 2.4.2_hhl20 #816 Mon Nov 14 17:10:51 KST 2011 ppc unknown
+root@R3-Digi-CM48:/# ss
+-bash: ss: command not found
+root@R3-Digi-CM48:/#

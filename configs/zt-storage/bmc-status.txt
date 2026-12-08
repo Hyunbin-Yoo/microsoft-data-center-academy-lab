@@ -1,0 +1,326 @@
+Dashboard
+Dashboard gives the overall information about the status of the device and remote server.
+Device Information
+Firmware Revision: 	2.21.83890432
+Firmware Build Time: 	Jan 13 2018 15:11:34 CST
+
+Network Information (Edit)
+MAC Address: 	XX:XX:XX:XX:XX:XX
+V4 Network Mode: 	DHCP
+IPv4 Address: 	192.168.0.64
+V6 Network Mode: 	DHCP
+IPv6 Address: 	::
+
+Remote Control
+
+
+Sensor Monitoring
+
+
+Status	Sensor	Reading
+[Normal] 	SYS FAN 1	5120 RPM
+[Normal] 	SYS FAN 2	5360 RPM
+[Normal] 	SYS FAN 3	5120 RPM
+[Normal] 	SYS FAN 4	5200 RPM
+[Normal] 	SYS FAN 5	5200 RPM
+[Normal] 	CPU PVCCIO	1.048 Volts
+[Normal] 	PS 5V	5.191 Volts
+[Normal] 	PS 12V	12.032 Volts
+[Normal] 	PS 3.3V	3.336 Volts
+[Normal] 	PS 1.5V	1.518 Volts
+[Normal] 	CPU0 INLET TEMP	27 ° C
+[Normal] 	CPU1 INLET TEMP	22 ° C
+[Normal] 	MLB INLET TEMP	25 ° C
+[Normal] 	CPU0 OUTLET TEMP	50 ° C
+[Normal] 	CPU1 OUTLET TEMP	46 ° C
+[Normal] 	MLB OUTLET TEMP	38 ° C
+[NotAvailable] 	BP TEMP 1	Not Available
+[NotAvailable] 	BP TEMP 2	Not Available
+[Normal] 	CPU0 Status	0x8000
+[Normal] 	CPU1 Status	0x8000
+[Normal] 	CPU0 VCORE	1.822 Volts
+[Normal] 	CPU1 VCORE	1.832 Volts
+[NotAvailable] 	CPU0DDR AB 1.35V	Not Available
+[NotAvailable] 	CPU0DDR CD 1.35V	Not Available
+[NotAvailable] 	CPU1DDR AB 1.35V	Not Available
+[NotAvailable] 	CPU1DDR CD 1.35V	Not Available
+[Normal] 	CPU0DDR AB 1.5V	1.528 Volts
+[Normal] 	CPU0DDR CD 1.5V	1.528 Volts
+[Normal] 	CPU1DDR AB 1.5V	1.528 Volts
+[Normal] 	CPU1DDR CD 1.5V	1.538 Volts
+[Normal] 	CPU0 TEMP	56 ° C
+[Normal] 	CPU1 TEMP	46 ° C
+[Normal] 	CPU0 ABS TEMP	32 ° C
+[Normal] 	CPU1 ABS TEMP	42 ° C
+[Normal] 	CPU0 MARGIN	21
+[Normal] 	CPU1 MARGIN	31
+[Normal] 	POWER IN	168 Watts
+[Normal] 	POWER OUT	136 Watts
+[Critical] 	PSU0 STATUS	0x8001
+[Critical] 	PSU1 STATUS	0x8001
+[Normal] 	PSU0 INLET TEMP	23 ° C
+[Normal] 	PSU1 INLET TEMP	22 ° C
+[Normal] 	PSU0 OUTLET TEMP	47 ° C
+[Normal] 	PSU1 OUTLET TEMP	49 ° C
+[Normal] 	PSU0 TEMP	26 ° C
+[Normal] 	PSU1 TEMP	28 ° C
+[Normal] 	PSU0 FAN	6960 RPM
+[Normal] 	PSU1 FAN	7008 RPM
+[Critical] 	PSU Redundancy	0x8001
+[Normal] 	PEF Action	0x8000
+[Normal] 	SEL Status	0x8000
+[Normal] 	CPU_0_DIMM_A0	38 ° C
+[NotAvailable] 	CPU_0_DIMM_A1	Not Available
+[Normal] 	CPU_0_DIMM_B0	39 ° C
+[NotAvailable] 	CPU_0_DIMM_B1	Not Available
+[Normal] 	CPU_0_DIMM_C0	37 ° C
+[NotAvailable] 	CPU_0_DIMM_C1	Not Available
+[Normal] 	CPU_0_DIMM_D0	39 ° C
+[NotAvailable] 	CPU_0_DIMM_D1	Not Available
+[Normal] 	CPU_1_DIMM_A0	34 ° C
+[NotAvailable] 	CPU_1_DIMM_A1	Not Available
+[Normal] 	CPU_1_DIMM_B0	33 ° C
+[NotAvailable] 	CPU_1_DIMM_B1	Not Available
+[Normal] 	CPU_1_DIMM_C0	38 ° C
+[NotAvailable] 	CPU_1_DIMM_C1	Not Available
+[Normal] 	CPU_1_DIMM_D0	35 ° C
+[NotAvailable] 	CPU_1_DIMM_D1	Not Available
+[NotAvailable] 	PCIE SSD TEMP 1	Not Available
+[NotAvailable] 	PCIE SSD TEMP 2	Not Available
+[NotAvailable] 	PCIE SSD TEMP 3	Not Available
+[NotAvailable] 	PCIE SSD TEMP 4	Not Available
+[NotAvailable] 	PCIE SSD TEMP 5	Not Available
+[NotAvailable] 	PCIE SSD TEMP 6	Not Available
+[NotAvailable] 	PCIE SSD TEMP 7	Not Available
+[NotAvailable] 	PCIE SSD TEMP 8	Not Available
+[Normal] 	Watchdog2	0x8000
+[Critical] 	ChassisIntrusion	0x8001
+[Critical] 	SYS PWR STATE	0x8001
+
+Field Replaceable Unit(FRU)
+
+This page gives detailed information for the various FRU devices present in this system.
+Basic Information:
+FRU Device ID
+FRU Device Name 	FRU DEVICE
+Chassis Information:
+Chassis Information Area Format Version 	1
+Chassis Type 	Rack Mount Chassis
+Chassis Part Number 	<ZT-PART-NO>
+Chassis Serial Number 	<REDACTED>
+Chassis Extra
+Board Information:
+Board Information Area Format Version 	1
+Language 	0
+Manufacture Date Time 	<REDACTED>
+Board Manufacturer 	ZTSYSTEMS
+Board Product Name 	<ZT-BOARD>
+Board Serial Number 	<REDACTED>
+Board Part Number 	<REDACTED>
+FRU File ID 	13/11/06
+Board Extra
+Product Information:
+Product Information Area Format Version 	1
+Language 	0
+Manufacturer Name 	ZTSYSTEMS
+Product Name 	<ZT-PRODUCT-NAME>
+Product Part Number 	<ZT-PART-NO>
+Product Version 	1.0
+Product Serial Number 	<REDACTED>
+Asset Tag 	<REDACTED>
+FRU File ID
+Product Extra
+
+Sensor Readings
+
+All sensor related information will be displayed here. Double click on a record to toggle (ON / OFF) the live widget for that particular sensor.
+Sensor Count: 78 sensors
+
+
+  Sensor Name   Ascending	  Status   Ascending	  Current Reading   Ascending
+SYS FAN 1	Normal 	5120 RPM
+SYS FAN 2	Normal 	5360 RPM
+SYS FAN 3	Normal 	5120 RPM
+SYS FAN 4	Normal 	5200 RPM
+SYS FAN 5	Normal 	5200 RPM
+CPU PVCCIO	Normal 	1.068 Volts
+PS 5V	Normal 	5.191 Volts
+PS 12V	Normal 	12.032 Volts
+PS 3.3V	Normal 	3.317 Volts
+PS 1.5V	Normal 	1.518 Volts
+CPU0 INLET TEMP	Normal 	27 ° C
+CPU1 INLET TEMP	Normal 	22 ° C
+MLB INLET TEMP	Normal 	25 ° C
+CPU0 OUTLET TEMP	Normal 	50 ° C
+CPU1 OUTLET TEMP	Normal 	46 ° C
+MLB OUTLET TEMP	Normal 	38 ° C
+BP TEMP 1	Normal 	Not Available
+BP TEMP 2	Normal 	Not Available
+CPU0 Status	All deasserted	0x8000
+CPU1 Status	All deasserted	0x8000
+CPU0 VCORE	Normal 	1.822 Volts
+CPU1 VCORE	Normal 	1.832 Volts
+CPU0DDR AB 1.35V	Normal 	Not Available
+CPU0DDR CD 1.35V	Normal 	Not Available
+CPU1DDR AB 1.35V	Normal 	Not Available
+CPU1DDR CD 1.35V	Normal 	Not Available
+CPU0DDR AB 1.5V	Normal 	1.538 Volts
+CPU0DDR CD 1.5V	Normal 	1.528 Volts
+CPU1DDR AB 1.5V	Normal 	1.528 Volts
+CPU1DDR CD 1.5V	Normal 	1.538 Volts
+CPU0 TEMP	Normal 	56 ° C
+CPU1 TEMP	Normal 	47 ° C
+CPU0 ABS TEMP	Normal 	32 ° C
+CPU1 ABS TEMP	Normal 	41 ° C
+CPU0 MARGIN	Normal 	22
+CPU1 MARGIN	Normal 	31
+POWER IN	Normal 	172 Watts
+POWER OUT	Normal 	140 Watts
+PSU0 STATUS	Presence Detected 	0x8001
+PSU1 STATUS	Presence Detected 	0x8001
+PSU0 INLET TEMP	Normal 	23 ° C
+PSU1 INLET TEMP	Normal 	22 ° C
+PSU0 OUTLET TEMP	Normal 	47 ° C
+PSU1 OUTLET TEMP	Normal 	49 ° C
+PSU0 TEMP	Normal 	26 ° C
+PSU1 TEMP	Normal 	28 ° C
+PSU0 FAN	Normal 	6960 RPM
+PSU1 FAN	Normal 	6960 RPM
+PSU Redundancy	Fully Redundant (Redundancy Regained) 	0x8001
+PEF Action	All deasserted	0x8000
+SEL Status	All deasserted	0x8000
+CPU_0_DIMM_A0	Normal 	38 ° C
+CPU_0_DIMM_A1	Normal 	Not Available
+CPU_0_DIMM_B0	Normal 	39 ° C
+CPU_0_DIMM_B1	Normal 	Not Available
+CPU_0_DIMM_C0	Normal 	37 ° C
+CPU_0_DIMM_C1	Normal 	Not Available
+CPU_0_DIMM_D0	Normal 	39 ° C
+CPU_0_DIMM_D1	Normal 	Not Available
+CPU_1_DIMM_A0	Normal 	34 ° C
+CPU_1_DIMM_A1	Normal 	Not Available
+CPU_1_DIMM_B0	Normal 	33 ° C
+CPU_1_DIMM_B1	Normal 	Not Available
+CPU_1_DIMM_C0	Normal 	38 ° C
+CPU_1_DIMM_C1	Normal 	Not Available
+CPU_1_DIMM_D0	Normal 	35 ° C
+CPU_1_DIMM_D1	Normal 	Not Available
+PCIE SSD TEMP 1	Normal 	Not Available
+PCIE SSD TEMP 2	Normal 	Not Available
+PCIE SSD TEMP 3	Normal 	Not Available
+PCIE SSD TEMP 4	Normal 	Not Available
+PCIE SSD TEMP 5	Normal 	Not Available
+PCIE SSD TEMP 6	Normal 	Not Available
+PCIE SSD TEMP 7	Normal 	Not Available
+PCIE SSD TEMP 8	Normal 	Not Available
+Watchdog2	All deasserted	0x8000
+ChassisIntrusion	General Chassis Intrusion 	0x8001
+SYS PWR STATE	S0/G0 'Working 	0x8001
+
+SYS FAN 1: 5120 RPM
+Normal
+Thresholds for this sensor
+Live Widget  Off | On
+
+    Lower Non-Recoverable (LNR):
+    880 RPM
+    Lower Critical (LC):
+    1360 RPM
+    Lower Non-Critical (LNC):
+    0 RPM
+
+    Upper Non-Recoverable (UNR):
+    16000 RPM
+    Upper Critical (UC):
+    0 RPM
+    Upper Non-Critical (UNC):
+    0 RPM
+
+
+Graphical View of this sensor's events
+
+Event Log
+
+Events generated by the system will be logged here. Double-click on a record to see the description.
+  filter by:
+Event Log: 1108 event entries, 23 page(s)
+BMC Timezone Client Timezone   UTC Offset: <REDACTED>
+  Event ID   Ascending	  Time Stamp   Ascending	  Sensor Name   Ascending	  Sensor Type   Ascending	  Description   Ascending
+1108	08/04/2026 00:30:11	End Of POST	System Event	OEM System Boot Event - Asserted
+1107	08/04/2026 00:29:27	Unknown	System Event	Timestamp Clock Synch - Asserted
+1106	Pre-init Timestamp	Unknown	System Event	Timestamp Clock Synch - Asserted
+1105	Pre-init Timestamp	PSU Redundancy	Power Supply	Fully Redundant (Redundancy Regained) - Asserted
+1104	Pre-init Timestamp	PSU1 STATUS	Power Supply	Presence Detected - Asserted
+1103	Pre-init Timestamp	PSU0 STATUS	Power Supply	Presence Detected - Asserted
+1102	Pre-init Timestamp	SYS PWR STATE	System ACPI Power State	S0/G0 'Working - Asserted
+1101	Pre-init Timestamp	System Restart	System Boot / Restart Initiated	System Restart - Asserted
+1100	Pre-init Timestamp	PWR AC LOST	System Event	State Asserted
+1099	Pre-init Timestamp	SYS PWR STATE	System ACPI Power State	S5/G2 'Soft Off' - Asserted
+1098	02/07/2106 01:28:35	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1097	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1096	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1095	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1094	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1093	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1092	08/03/2026 05:57:21	OS Power Off	System Event	State Asserted
+1091	08/03/2026 05:57:20	SYS PWR STATE	System ACPI Power State	S5/G2 'Soft Off' - Asserted
+1090	08/03/2026 05:57:02	PSU Redundancy	Power Supply	Redundancy Lost - Asserted
+1089	08/03/2026 05:57:02	PSU1 STATUS	Power Supply	Power Supply Input Lost or Out of Range - Asserted
+1088	08/03/2026 05:57:02	PSU1 STATUS	Power Supply	Power Supply Failure Detected - Asserted
+1087	08/03/2026 04:04:42	End Of POST	System Event	OEM System Boot Event - Asserted
+1086	08/03/2026 04:03:58	Unknown	System Event	Timestamp Clock Synch - Asserted
+1085	Pre-init Timestamp	Unknown	System Event	Timestamp Clock Synch - Asserted
+1084	Pre-init Timestamp	PSU Redundancy	Power Supply	Fully Redundant (Redundancy Regained) - Asserted
+1083	Pre-init Timestamp	PSU1 STATUS	Power Supply	Presence Detected - Asserted
+1082	Pre-init Timestamp	PSU0 STATUS	Power Supply	Presence Detected - Asserted
+1081	Pre-init Timestamp	SYS PWR STATE	System ACPI Power State	S0/G0 'Working - Asserted
+1080	Pre-init Timestamp	System Restart	System Boot / Restart Initiated	System Restart - Asserted
+1079	Pre-init Timestamp	PWR AC LOST	System Event	State Asserted
+1078	Pre-init Timestamp	SYS PWR STATE	System ACPI Power State	S5/G2 'Soft Off' - Asserted
+1077	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1076	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1075	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1074	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1073	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1072	02/07/2106 01:28:34	Unknown	Microcontroller / Coprocessor	Transition to Running - Asserted
+1071	06/04/2026 00:47:50	OS Power Off	System Event	State Asserted
+1070	06/04/2026 00:47:49	SYS PWR STATE	System ACPI Power State	S5/G2 'Soft Off' - Asserted
+1069	06/04/2026 00:47:20	PSU1 STATUS	Power Supply	Presence Detected - Asserted
+1068	06/04/2026 00:47:18	PSU Redundancy	Power Supply	Fully Redundant (Redundancy Regained) - Asserted
+1067	06/04/2026 00:44:55	PSU1 STATUS	Power Supply	Power Supply Input Lost or Out of Range - Asserted
+1066	06/04/2026 00:42:42	PSU Redundancy	Power Supply	Redundancy Lost - Asserted
+1065	06/04/2026 00:42:42	PSU1 STATUS	Power Supply	Power Supply Input Lost or Out of Range - Asserted
+1064	06/04/2026 00:42:42	PSU1 STATUS	Power Supply	Power Supply Failure Detected - Asserted
+1063	06/04/2026 00:31:33	PSU1 STATUS	Power Supply	Presence Detected - Asserted
+1062	06/04/2026 00:31:31	PSU Redundancy	Power Supply	Fully Redundant (Redundancy Regained) - Asserted
+1061	06/04/2026 00:31:03	PSU Redundancy	Power Supply	Redundancy Lost - Asserted
+1060	06/04/2026 00:31:03	PSU1 STATUS	Power Supply	Power Supply Input Lost or Out of Range - Asserted
+1059	06/04/2026 00:31:03	PSU1 STATUS	Power Supply	Power Supply Failure Detected - Asserted
+
+System & Audit Logs
+
+This page displays logs of system and audit events for this device (if the options have been configured).
+
+	System Log 			Audit Log
+UTC Offset: <REDACTED>
+This Filter: 2 event entries
+Filter by:
+
+  Event ID   Ascending	  Time Stamp   Ascending	  HostName   Ascending	  Description   Ascending
+1	Jan 1 00:00:53	localhost	kernel: Helper Module Driver Version 1.2
+2	Jan 1 00:00:53	localhost	kernel: Copyright (c) 2006 American Megatrends Inc.
+
+Services
+
+Below is a list of services running on the BMC. It shows current status and other basic information about the services. Select a slot and press "Modify" button to modify the services configuration.
+Number of Services: 7
+
+
+  #   Ascending	  Service Name   Ascending	  Current State   Ascending	  Interfaces   Ascending	  Nonsecure Port   Ascending	  Secure Port   Ascending	  Timeout   Ascending	  Maximum Sessions   Ascending	  Active Sessions   Ascending
+1	web	Active	eth0	80	443	1800	20	View
+2	kvm	Active	eth0	7578	7582	1800	4	View
+3	cd-media	Active	eth0	5120	5124	N/A	1	View
+4	fd-media	Active	eth0	5122	5126	N/A	1	View
+5	hd-media	Active	eth0	5123	5127	N/A	1	View
+6	ssh	Active	N/A	N/A	22	600	N/A	View
+7	telnet	Inactive	N/A	23	N/A	600	N/A	View

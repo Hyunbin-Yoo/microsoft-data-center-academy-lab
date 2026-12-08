@@ -1,0 +1,637 @@
+HP 2530-48 J9781A Managed L2 Switch Configuration
+
+1. Connect via serial and factory reset if necessary
+
+# Use Tera Term, it works best
+
+2. Connect via SSH
+
+$ ssh manager@192.168.0.57
+Unable to negotiate with 192.168.0.57 port 22: no matching key exchange method found. Their offer: diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 manager@192.168.0.57
+Unable to negotiate with 192.168.0.57 port 22: no matching host key type found. Their offer: ssh-rsa
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa manager@192.168.0.57
+Unable to negotiate with 192.168.0.57 port 22: no matching host key type found. Their offer: ssh-rsa
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa manager@192.168.0.57
+The authenticity of host '192.168.0.57 (192.168.0.57)' can't be established.
+RSA key fingerprint is SHA256:xxxx.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.0.57' (RSA) to the list of known hosts.
+ssh_dispatch_run_fatal: Connection to 192.168.0.57 port 22: error in libcrypto
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o Ciphers=+aes128-cbc,aes256-cbc,3des-cbc -o MACs=+hmac-sha1 manager@192.168.0.57
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa -o Ciphers=+aes128-cbc,aes256-cbc,3des-cbc -o MACs=+hmac-sha1 manager@192.168.0.57
+ssh_dispatch_run_fatal: Connection to 192.168.0.57 port 22: error in libcrypto
+
+$ sudo update-crypto-policies --set LEGACY
+Setting system policy to LEGACY
+Note: System-wide crypto policies are applied on application start-up.
+It is recommended to restart the system for the change of policies to fully take place.
+
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa manager@192.168.0.57
+We'd like to keep you up to date about:
+  * Software feature updates
+  * New product announcements
+  * Special events
+Please register your products now at:  www.hp.com/networking/register
+
+
+HP J9781A 2530-48 Switch
+Software revision YA.15.16.0006
+
+Copyright (C) 1991-2015 Hewlett-Packard Development Company, L.P.
+                   RESTRICTED RIGHTS LEGEND
+ Confidential computer software.  Valid license from HP required for possession, use or copying. Consistent with FAR 12.211 and 12.212, Commercial Computer Software, Computer Software Documentation, and Technical Data for Commercial Items are licensed to the U.S. Government under vendor's standard commercial license.
+
+                   HEWLETT-PACKARD DEVELOPMENT COMPANY, L.P.
+                   20555 State Highway 249, Houston, TX 77070
+
+Press any key to continue
+Your previous successful login (as manager) was on 1990-01-01 15:49:12
+ from the console
+
+3. Set password and lock down switch
+
+# Enter Configuration Mode
+HP-2530-48# conf t
+
+# Change password of administrator account 'manager'
+HP-2530-48(config)# password manager
+New password for manager:
+Please retype new password for manager:
+DHCP-based image file download from a TFTP server is disabled when an operator or manager password is set.
+
+DHCP-based ACS URL for TR-69 is disabled when an operator or manager password is set.
+
+DHCP-based config file download from a TFTP server is disabled when an operator or manager password is set. The TFTP Server is disabled when an operator or manager password is set.
+
+# Set timeout to 10 minutes
+HP-2530-48(config)# console idle-timeout 600
+
+# Limit login attempts
+HP-2530-48(config)# aaa authentication login privilege-mode
+# Lockout after 3 failed attempts
+HP-2530-48(config)# aaa authentication num-attempts 3
+# Each lockout lasts 60 seconds
+HP-2530-48(config)# aaa authentication lockout-delay 60
+
+# Disable default SNMP community
+HP-2530-48(config)# no snmp-server community "public"
+
+# Disable telnet
+HP-2530-48(config)# no telnet-server
+
+# Disable HTTP portal
+HP-2530-48(config)# no web-management plaintext
+
+# Generate Self-signed Certificate for HTTPS
+HP-2530-48(config)# crypto pki enroll-self-signed  certificate-name testcert subject common-name HP-2530-48 key-size 2048
+
+# Enable HTTPS
+HP-2530-48(config)# web-management ssl
+
+# Verify Certificate
+HP-2530-48# show crypto pki local-certificate
+   Name                 Usage      Expiration     Parent / Profile
+   -------------------- ---------- -------------- --------------------
+   testcert             Web        2027/07/31     default
+
+4. NTP Settings
+
+# Check if time is correct
+HP-2530-48# show time
+Mon Jan  1 16:09:39 1990
+
+# Enter Config Mode
+HP-2530-48# conf t
+
+# Set timezone to UTC+9 (Korea Standard Time)
+HP-2530-48(config)# time timezone 540
+
+# Enable syncing time via SNTP Unicast
+HP-2530-48(config)# timesync sntp
+HP-2530-48(config)# sntp unicast
+
+# Set SNTP Servers
+# time.cloudflare.com
+HP-2530-48(config)# sntp server priority 1 162.159.200.1
+# time.google.com
+HP-2530-48(config)# sntp server priority 2 216.239.35.4
+
+# Set SNTP polling interval to 60 seconds
+HP-2530-48(config)# sntp 60
+HP-2530-48(config)# exit
+
+# View SNTP Configuration
+HP-2530-48# show sntp
+
+ SNTP Configuration and Status
+
+  Time Sync Mode      : SNTP
+
+  SNTP Mode           : Unicast
+
+  Poll Interval (sec) : 60
+  SNTP Authentication : Disabled
+  Source IP Selection : Outgoing Interface
+
+  Priority SNTP Server Address                      Version Key-id
+  -------- ---------------------------------------  ------- ----------
+  1        162.159.200.1                            3       0
+  2        216.239.35.4                             3       0
+
+# Check time sync
+HP-2530-48# show time
+Fri Jul 31 10:08:11 2026
+
+# Save settings
+HP-2530-48# write memory
+HP-2530-48# exit
+HP-2530-48> exit
+Do you want to log out [y/n]? y
+
+Connection to 192.168.0.57 closed by remote host.
+$ Connection to 192.168.0.57 closed.
+
+# Access Web Portal via https://192.168.0.57/
+# Automatically redirects to https://192.168.0.57/html/nhome.html, can view switch statistics without login, configuration requires login
+
+5. Upgrade switch to latest firmware
+
+# Download directly from HPE
+$ curl -O "https://h30326.www3.hpe.com/hpn/YA_16_11_0020.swi?merchantId=ASP_DROPBOX"
+
+# Log in
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa manager@192.168.0.57
+
+# Enter newly set password
+manager@192.168.0.57's password:
+HP J9781A 2530-48 Switch
+Software revision YA.15.16.0006
+(...)
+Your previous successful login (as manager) was on 2026-07-31 11:22:07
+ from 192.168.0.1
+
+HP-2530-48# conf t
+
+# Enable SCP
+HP-2530-48(config)# ip ssh filetransfer
+Tftp and auto-tftp have been disabled.
+
+HP-2530-48(config)# exit
+
+# Push latest firmware to secondary slot
+$ scp -O -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa YA_16_11_0020.swi manager@192.168.0.57:/os/secondary
+
+manager@192.168.0.57's password:
+YA_16_11_0020.swi 97%   14MB 781.5KB/s   00:00 ETAd
+YA_16_11_0020.swi 100%   15MB 753.9KB/s   00:19
+$ Connection to 192.168.0.57 closed by remote host.
+
+# Log back in
+$ ssh -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa manager@192.168.0.57
+
+# Confirm that the second slot was flashed properly
+HP-2530-48# show flash
+Image             Size (bytes) Date     Version
+----------------- ------------ -------- --------------
+Primary Image    :    10587527 01/30/15 YA.15.16.0006
+Secondary Image  :    15232612 07/12/24 YA.16.11.0020
+
+Boot ROM Version : YA.15.17
+Default Boot     : Primary
+
+# Boot to latest firmware
+HP-2530-48# boot system flash secondary
+System will be rebooted from secondary image. Do you want to continue [y/n]?  y
+Do you want to save current configuration [y/n/^C]?  y
+Connection to 192.168.0.57 closed by remote host.
+Connection to 192.168.0.57 closed.
+
+# Revert ssh to standard security
+$ sudo update-crypto-policies --set DEFAULT
+
+# SSH without legacy options
+(manager@192.168.0.57) manager@192.168.0.57's password:
+HP J9781A 2530-48 Switch
+Software revision YA.16.11.0020
+
+ (C) Copyright 2024 Hewlett Packard Enterprise Development LP
+(...)
+Press any key to continue
+Your previous successful login (as manager) was on 2026-07-31 11:35:51
+ from 192.168.0.1
+
+# Access Web Portal via https://192.168.0.57/
+# Immediately redirects to https://192.168.0.57/html/login.html, can no longer view stats without logging in, new UI
+
+# Overwrite primary slot with latest firmware
+HP-2530-48# copy flash flash primary
+
+# Confirm overwrite
+HP-2530-48# show flash
+Image             Size (bytes) Date     Version
+----------------- ------------ -------- --------------
+Primary Image    :    15232612 07/12/24 YA.16.11.0020
+Secondary Image  :    15232612 07/12/24 YA.16.11.0020
+
+Boot ROM Version
+----------------
+Primary Boot ROM Version   : YA.15.20
+
+Default Boot Image   : Secondary
+
+# Enter config mode
+HP-2530-48# conf t
+
+# Set default back to primary
+HP-2530-48(config)# boot set-default flash primary
+This command will change the default image used by the 'reload' and 'boot' commands to 'primary'.
+
+Continue (y/n)? y
+
+HP-2530-48(config)# exit
+HP-2530-48# exit
+HP-2530-48> exit
+Do you want to log out (y/n)? y
+
+6. Ensure switch always gets fixed IP 192.168.0.252
+
+# Find switch's Base MAC
+HP-2530-48# show system
+
+ Status and Counters - General System Information
+
+  System Name        : HP-2530-48
+  System Contact     :
+  System Location    :
+
+  MAC Age Time (sec) : 300
+
+  Time Zone          : 540
+  Daylight Time Rule : None
+
+  Software revision  : YA.16.11.0020        Base MAC Addr      : XXXXXX-XXXXXX
+  ROM Version        : YA.15.20             Serial Number      : <REDACTED>
+  Up Time            : 74 mins              Memory   - Total   : 67,108,864
+  CPU Util (%)       : 19                              Free    : 37,218,576
+
+  IP Mgmt  - Pkts Rx : 2178                 Packet   - Total   : 3020
+             Pkts Tx : 3709                 Buffers    Free    : 2782
+                                                       Lowest  : 2744
+                                                       Missed  : 0
+
+# Go to router and add fixed allocation rule for base mac address
+
+# Check current IP
+HP-2530-48(vlan-1)# show ip
+
+ Internet (IP) Service
+
+  Default Gateway : 192.168.0.1
+  Default TTL     : 64
+  Arp Age         : 20
+  Domain Suffix   :
+  DNS server      : 1.1.1.1
+
+  VLAN                 | IP Config  IP Address      Subnet Mask
+  -------------------- + ---------- --------------- ---------------
+  DEFAULT_VLAN         | DHCP/Bootp 192.168.0.57    255.255.255.0
+
+# Power Cycle the Switch
+
+# Try SSH to new IP
+$ ssh manager@192.168.0.252
+The authenticity of host '192.168.0.252 (192.168.0.252)' can't be established.
+RSA key fingerprint is SHA256:<REDACTED>.
+This host key is known by the following other names/addresses:
+    ~/.ssh/known_hosts:15: 192.168.0.57
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '192.168.0.252' (RSA) to the list of known hosts.
+We'd like to keep you up to date about:
+  * Software feature updates
+  * New product announcements
+  * Special events
+Please register your products now at:  www.hpe.com/networking/register
+
+
+(manager@192.168.0.252) manager@192.168.0.252's password:
+HP J9781A 2530-48 Switch
+Software revision YA.16.11.0020
+(...)
+
+Your previous successful login (as manager) was on 2026-07-31 13:12:57
+ from 192.168.0.1
+HP-2530-48#
+
+7. Set up VLANs, spanning tree, etc.
+
+HP-2530-48# conf t
+
+# Enter VLAN 1
+HP-2530-48(config)# vlan 1
+
+# Change VLAN name
+HP-2530-48(vlan-1)# name "OOB_MGMT"
+
+# See VLAN configurations
+HP-2530-48(vlan-1)# show vlan
+
+ Status and Counters - VLAN Information
+
+  Maximum VLANs to support : 256
+  Primary VLAN : OOB_MGMT
+  Management VLAN:
+
+  VLAN ID Name                             | Status     Voice Jumbo
+  ------- -------------------------------- + ---------- ----- -----
+  1       OOB_MGMT                         | Port-based No    No
+
+HP-2530-48(vlan-1)# exit
+
+# Limit DHCP Snooping to g0/50 so that mgmt IP isn't overridden by Cisco Nexus C3164Q-40GE later on
+HP-2530-48(config)# dhcp-snooping
+HP-2530-48(config)# dhcp-snooping vlan 1
+HP-2530-48(config)# int 50
+HP-2530-48(eth-50)# dhcp-snooping trust
+HP-2530-48(eth-50)# exit
+HP-2530-48(config)# exit
+
+# View snooping configurations
+HP-2530-48# show dhcp-snooping
+
+ DHCP Snooping Information
+
+  DHCP Snooping              : Yes
+  Enabled VLANs              : 1
+  Verify MAC address         : Yes
+  Option 82 untrusted policy : drop
+  Option 82 insertion        : Yes
+  Option 82 remote-id        : mac
+  Store lease database       : Not configured
+                  Max     Current Bindings
+   Port  Trust  Bindings  Static   Dynamic
+  -----  -----  --------  ----------------
+    50    Yes      -        -        -
+
+  Ports 1-49,51-52 are untrusted
+
+HP-2530-48# conf t
+
+# Configure Spanning Tree (RSTP)
+HP-2530-48(config)# spanning-tree
+HP-2530-48(config)# spanning-tree force-version rstp-operation
+HP-2530-48(config)# Read from remote host 192.168.0.252: Connection reset by peer
+Connection to 192.168.0.252 closed.
+client_loop: send disconnect: Broken pipe
+
+$ ssh manager@192.168.0.252
+HP-2530-48# conf t
+HP-2530-48(config)# spanning-tree 1-24,48-49 admin-edge-port
+
+# Explicitly enable and disable ports
+HP-2530-48(config)# interface 48 enable
+HP-2530-48(config)# interface 25-47 disable
+HP-2530-48(config)# interface 51-52 disable
+HP-2530-48(config)# exit
+
+# Save settings
+HP-2530-48# write memory
+
+# Confirm ports
+HP-2530-48# show int brief
+
+ Status and Counters - Port Status
+                   | Intrusion                           MDI  Flow
+  Port  Type       | Alert     Enabled Status Mode       Mode Ctrl
+  ----- ---------- + --------- ------- ------ ---------- ---- ----
+  1     10/100TX   | No        Yes     Up     100FDx     MDIX off
+  2     10/100TX   | No        Yes     Up     100FDx     MDIX off
+  3     10/100TX   | No        Yes     Up     100FDx     MDI  off
+  4     10/100TX   | No        Yes     Up     100FDx     MDI  off
+  5     10/100TX   | No        Yes     Up     100FDx     MDIX off
+  6     10/100TX   | No        Yes     Up     100FDx     MDI  off
+  7     10/100TX   | No        Yes     Up     100FDx     MDI  off
+  8     10/100TX   | No        Yes     Up     100FDx     MDIX off
+  9     10/100TX   | No        Yes     Up     100FDx     MDIX off
+  10    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  11    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  12    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  13    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  14    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  15    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  16    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  17    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  18    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  19    10/100TX   | No        Yes     Up     100FDx     MDI  off
+  20    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  21    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  22    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  23    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  24    10/100TX   | No        Yes     Up     100FDx     MDIX off
+  25    10/100TX   | No        No      Down   10FDx      MDIX off
+  26    10/100TX   | No        No      Down   10FDx      MDIX off
+  27    10/100TX   | No        No      Down   10FDx      MDI  off
+  28    10/100TX   | No        No      Down   10FDx      MDIX off
+  29    10/100TX   | No        No      Down   10FDx      MDI  off
+  30    10/100TX   | No        No      Down   10FDx      MDI  off
+  31    10/100TX   | No        No      Down   10FDx      MDI  off
+  32    10/100TX   | No        No      Down   10FDx      MDIX off
+  33    10/100TX   | No        No      Down   10FDx      MDIX off
+  34    10/100TX   | No        No      Down   10FDx      MDI  off
+  35    10/100TX   | No        No      Down   10FDx      MDIX off
+  36    10/100TX   | No        No      Down   10FDx      MDI  off
+  37    10/100TX   | No        No      Down   10FDx      MDI  off
+  38    10/100TX   | No        No      Down   10FDx      MDIX off
+  39    10/100TX   | No        No      Down   10FDx      MDIX off
+  40    10/100TX   | No        No      Down   10FDx      MDI  off
+  41    10/100TX   | No        No      Down   10FDx      MDI  off
+  42    10/100TX   | No        No      Down   10FDx      MDIX off
+  43    10/100TX   | No        No      Down   10FDx      MDIX off
+  44    10/100TX   | No        No      Down   10FDx      MDIX off
+  45    10/100TX   | No        No      Down   10FDx      MDIX off
+  46    10/100TX   | No        No      Down   10FDx      MDI  off
+  47    10/100TX   | No        No      Down   10FDx      MDIX off
+  48    10/100TX   | No        Yes     Down   10FDx      MDI  off
+  49    100/1000T  | No        Yes     Down   1000FDx    MDIX off
+  50    100/1000T  | No        Yes     Up     1000FDx    MDI  off
+  51               | No        No      Down   .               off
+  52               | No        No      Down   .               off
+
+------------------
+Double-rack
+
+HP-2530-48# conf t
+HP-2530-48(config)# int 46-47 enable
+HP-2530-48(config)# spanning-tree 46-47 admin-edge-port
+HP-2530-48(config)# no spanning-tree 49 admin-edge-port
+HP-2530-48(config)# hostname HP-2530-48-R2
+HP-2530-48-R2(config)# exit
+HP-2530-48-R2# write memory
+HP-2530-48-R2# exit
+HP-2530-48-R2> exit
+Do you want to log out (y/n)? y
+
+Connection to 192.168.0.252 closed by remote host.
+Connection to 192.168.0.252 closed.
+$ scp manager@192.168.0.252:/cfg/running-config ./HP-2530-48-R2_config.cfg
+$ cat ./HP-2530-48-R2_config.cfg
+
+; J9781A Configuration Editor; Created on release #YA.16.11.0020
+; Ver #14:41.44.00.04.19.02.13.98.82.34.61.18.28.f3.84.9c.63.ff.37.27:05
+hostname "HP-2530-48-R2"
+console idle-timeout 600
+console idle-timeout serial-usb 600
+dhcp-snooping
+dhcp-snooping vlan 1
+timesync sntp
+sntp unicast
+sntp 60
+sntp server priority 1 162.159.200.1
+sntp server priority 2 216.239.35.4
+no telnet-server
+time timezone 540
+no web-management
+web-management ssl
+ip ssh filetransfer
+interface 25
+   disable
+   exit
+interface 26
+   disable
+   exit
+interface 27
+   disable
+   exit
+interface 28
+   disable
+   exit
+interface 29
+   disable
+   exit
+interface 30
+   disable
+   exit
+interface 31
+   disable
+   exit
+interface 32
+   disable
+   exit
+interface 33
+   disable
+   exit
+interface 34
+   disable
+   exit
+interface 35
+   disable
+   exit
+interface 36
+   disable
+   exit
+interface 37
+   disable
+   exit
+interface 38
+   disable
+   exit
+interface 39
+   disable
+   exit
+interface 40
+   disable
+   exit
+interface 41
+   disable
+   exit
+interface 42
+   disable
+   exit
+interface 43
+   disable
+   exit
+interface 44
+   disable
+   exit
+interface 45
+   disable
+   exit
+interface 50
+   dhcp-snooping trust
+   exit
+interface 51
+   disable
+   exit
+interface 52
+   disable
+   exit
+aaa authentication lockout-delay 60
+aaa authentication login privilege-mode
+vlan 1
+   name "OOB_MGMT"
+   untagged 1-52
+   ip address dhcp-bootp
+   exit
+spanning-tree
+spanning-tree 1 admin-edge-port
+spanning-tree 2 admin-edge-port
+spanning-tree 3 admin-edge-port
+spanning-tree 4 admin-edge-port
+spanning-tree 5 admin-edge-port
+spanning-tree 6 admin-edge-port
+spanning-tree 7 admin-edge-port
+spanning-tree 8 admin-edge-port
+spanning-tree 9 admin-edge-port
+spanning-tree 10 admin-edge-port
+spanning-tree 11 admin-edge-port
+spanning-tree 12 admin-edge-port
+spanning-tree 13 admin-edge-port
+spanning-tree 14 admin-edge-port
+spanning-tree 15 admin-edge-port
+spanning-tree 16 admin-edge-port
+spanning-tree 17 admin-edge-port
+spanning-tree 18 admin-edge-port
+spanning-tree 19 admin-edge-port
+spanning-tree 20 admin-edge-port
+spanning-tree 21 admin-edge-port
+spanning-tree 22 admin-edge-port
+spanning-tree 23 admin-edge-port
+spanning-tree 24 admin-edge-port
+spanning-tree 46 admin-edge-port
+spanning-tree 47 admin-edge-port
+spanning-tree 48 admin-edge-port
+spanning-tree force-version rstp-operation
+no tftp client
+no tftp server
+no dhcp config-file-update
+no dhcp image-file-update
+no dhcp tr69-acs-url
+device-profile name "default-ap-profile"
+   cos 0
+   exit
+activate software-update disable
+activate provision disable
+password manager
+
+# Copy and create config for R1
+$ cp ./HP-2530-48-R2_config.cfg ./HP-2530-48-R1_config.cfg
+# Change hostname to R1
+$ nano ./HP-2530-48-R1_config.cfg
+
+# Serial connect
+HP-2530-48# show system
+(...)
+Base MAC Addr      : XXXXXX-XXXXXX
+
+# Go to router and assign static IP 192.168.0.152 to R1 HP L2
+
+# ...
+
+
+(Ignore the R1 part, that was cancelled)

@@ -1,0 +1,1257 @@
+Cisco Nexus C3164Q-40GE L3 Switch Configuration
+
+# Plug in Serial to laptop and Launch Tera Term
+# Connect power supply to Cisco Nexus
+# Repeatedly Press Ctrl+C on Tera Term as Switch outputs
+CISCO SWITCH Ver 8.39
+[... 3 lines of boot/driver output trimmed ...]
+Time: 7/31/2026  7:28:14
+Booting from Primary Bios
+[... 12 lines of boot/driver output trimmed ...]
+
+[... 8 lines of boot/driver output trimmed ...]
+Aborting config file read and autoboot
+No autoboot or failed autoboot. falling to loader
+
+
+                Loader Version 8.39
+
+# Find the name of the firmware
+loader > dir bootflash:
+
+bootflash::
+
+  virtual-instance
+  .swtam
+  <previous-owner>_poap_init.log
+  goaudit_log.txt
+  .patch
+  .patch-issu
+  nxos.9.3.13.bin
+  eem_snapshots
+  scripts
+  platform-sdk.cmd
+  .rpmstore
+  evt_log_snapshot
+
+# Set recovery mode
+loader > cmdline recoverymode=1
+
+# Boot to current firmware version
+loader > boot nxos.9.3.13.bin
+
+Security Lock
+Booting nxos.9.3.13.bin
+Trying diskboot
+ Filesystem type is ext2fs, partition type 0x83
+IOFPGA ID: 1326395
+Image valid
+
+
+Image Signature verification was Successful.
+
+Boot Time: 7/31/2026  8:4:33
+
+Security Lock
+done
+INIT: version 2.88 booting
+[... 14 lines of boot/driver output trimmed ...]
+        Model Number:       Micron_M600_MTFDDAT064MBF
+        Serial Number:      <REDACTED>
+        Firmware Revision:  MC04
+
+[... 3 lines of boot/driver output trimmed ...]
+/
+[... 41 lines of boot/driver output trimmed ...]
+
+[... 4 lines of boot/driver output trimmed ...]
+INIT: Sending processes the KILL signal
+Cisco Nexus Operating System (NX-OS) Software
+[... 9 lines of boot/driver output trimmed ...]
+the GNU General Public License (GPL) version 2.0 or
+[... 8 lines of boot/driver output trimmed ...]
+switch(boot)#
+
+# Change password for this boot
+switch(boot)# conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+switch(boot)(config)# admin-password <REDACTED>
+WARNING! Enabling local authentication for login through console due to password recovery
+switch(boot)(config)# exit
+
+# Resume Booting
+switch(boot)# load-nxos
+Total size needed in bootflash is 112392
+check bootflash : OK
+Total size needed in bootflash is 41344
+check bootflash : OK
+Starting mcelog daemon
+INIT: Switching to runlevel: 3
+INIT: Sending processes the TERM signal
+
+Running S93thirdparty-script...
+
+done
+done
+ethernet switching mode Fri Jul 31 08:10:29 UTC 2026
+
+Jul 31 08:10:32 %FW_APP-2-FIRMWARE_IMAGE_LOAD_SUCCESS No Firmware needed for Non SR card.
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-PS_FAIL: Power supply 1 failed or shut down (Serial number <REDACTED-SERIAL>)
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-PS_OK: Power supply 2 ok (Serial number <REDACTED-SERIAL>)
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-PS_FANOK: Fan in Power supply 2 ok
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-PS_ABSENT: Power supply 1 is absent/shutdown, ps-redundancy might be affected
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-PS_RED_MODE_CHG: Power supply operational redundancy mode changed to non-redundant
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-FANMOD_FAN_OK: Fan module 1 (Fan1(sys_fan1) fan) ok
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$ %PLATFORM-2-FANMOD_FAN_OK: Fan module 2 (Fan2(sys_fan2) fan) ok
+2026 Jul 31 08:10:35 switch %$ VDC-1 %$  %USER-2-SYSTEM_MSG: <<%USBHSD-2-MOUNT>> logflash: online  - usbhsd
+2026 Jul 31 08:10:36 switch %$ VDC-1 %$  %DAEMON-2-SYSTEM_MSG: <<%ASCII-CFG-2-CONF_CONTROL>> Binary restore - ascii-cfg[19130]
+2026 Jul 31 08:10:38 switch %$ VDC-1 %$ netstack: Registration with cli server complete
+
+Error: There was an error executing atleast one of the command
+Please verify the following log for the command execution errors.
+Process did not
+2026 Jul 31 08:10:48 switch %$ VDC-1 %$ %USER-2-SYSTEM_MSG: ssnmgr_app_init called on ssnmgr up - aclmgr
+
+User Access Verification
+ login: admin
+ Password:
+
+2026 Jul 31 08:10:55 switch %$ VDC-1 %$ %USER-0-SYSTEM_MSG: end of default policer - copp
+2026 Jul 31 08:10:57 switch %$ VDC-1 %$ %CARDCLIENT-2-FPGA_BOOT_PRIMARY: IOFPGA booted from Primary
+2026 Jul 31 08:10:57 switch %$ VDC-1 %$ %CARDCLIENT-2-FPGA_BOOT_PRIMARY: MIFPGA booted from Primary
+2026 Jul 31 08:10:58 switch %$ VDC-1 %$ %VDC_MGR-2-VDC_ONLINE: vdc 1 has come online
+
+Cisco Nexus Operating System (NX-OS) Software
+[... 9 lines of boot/driver output trimmed ...]
+the GNU General Public License (GPL) version 2.0 or
+[... 8 lines of boot/driver output trimmed ...]
+
+2026 Jul 31 08:12:00 switch %$ VDC-1 %$ %ASCII-CFG-2-CONF_CONTROL: System ready
+
+# View current settings
+switch# show run
+
+!Command: show running-config
+!Running configuration last done at: Fri Jul 31 08:11:00 2026
+!Time: Fri Jul 31 08:13:43 2026
+
+version 9.3(13) Bios:version 08.39
+vdc switch id 1
+  limit-resource vlan minimum 16 maximum 4094
+  limit-resource vrf minimum 2 maximum 4096
+  limit-resource port-channel minimum 0 maximum 511
+  limit-resource u4route-mem minimum 248 maximum 248
+  limit-resource u6route-mem minimum 96 maximum 96
+  limit-resource m4route-mem minimum 58 maximum 58
+  limit-resource m6route-mem minimum 8 maximum 8
+no password strength-check
+username admin password 5 <REDACTED-HASH>
+A  role network-admin
+ip domain-lookup
+copp profile strict
+snmp-server user admin network-admin auth md5 <REDACTED>
+CB priv <REDACTED> localizedV2key
+rmon event 1 log trap public description FATAL(1) owner PMON@FATAL
+rmon event 2 log trap public description CRITICAL(2) owner PMON@CRITICAL
+rmon event 3 log trap public description ERROR(3) owner PMON@ERROR
+rmon event 4 log trap public description WARNING(4) owner PMON@WARNING
+rmon event 5 log trap public description INFORMATION(5) owner PMON@INFO
+
+vlan 1
+
+vrf context management
+  ipv6 route ::/0 <REDACTED-IPv6>
+
+interface Ethernet1/1
+
+interface Ethernet1/2
+
+interface Ethernet1/3
+
+interface Ethernet1/4
+
+interface Ethernet1/5
+
+interface Ethernet1/6
+
+interface Ethernet1/7
+
+interface Ethernet1/8
+
+interface Ethernet1/9
+
+interface Ethernet1/10
+
+interface Ethernet1/11
+
+interface Ethernet1/12
+
+interface Ethernet1/13
+
+interface Ethernet1/14
+
+interface Ethernet1/15
+
+interface Ethernet1/16
+
+interface Ethernet1/17
+
+interface Ethernet1/18
+
+interface Ethernet1/19
+
+interface Ethernet1/20
+
+interface Ethernet1/21
+
+interface Ethernet1/22
+
+interface Ethernet1/23
+
+interface Ethernet1/24
+
+interface Ethernet1/25
+
+interface Ethernet1/26
+
+interface Ethernet1/27
+
+interface Ethernet1/28
+
+interface Ethernet1/29
+
+interface Ethernet1/30
+
+interface Ethernet1/31
+
+interface Ethernet1/32
+
+interface Ethernet1/33
+
+interface Ethernet1/34
+
+interface Ethernet1/35
+
+interface Ethernet1/36
+
+interface Ethernet1/37
+
+interface Ethernet1/38
+
+interface Ethernet1/39
+
+interface Ethernet1/40
+
+interface Ethernet1/41
+
+interface Ethernet1/42
+
+interface Ethernet1/43
+
+interface Ethernet1/44
+
+interface Ethernet1/45
+
+interface Ethernet1/46
+
+interface Ethernet1/47
+
+interface Ethernet1/48
+
+interface Ethernet1/49
+
+interface Ethernet1/50
+
+interface Ethernet1/51
+
+interface Ethernet1/52
+
+interface Ethernet1/53
+
+interface Ethernet1/54
+
+interface Ethernet1/55
+
+interface Ethernet1/56
+
+interface Ethernet1/57
+
+interface Ethernet1/58
+
+interface Ethernet1/59
+
+interface Ethernet1/60
+
+interface Ethernet1/61
+
+interface Ethernet1/62
+
+interface Ethernet1/63
+
+interface Ethernet1/64
+
+interface mgmt0
+  shutdown force
+  vrf member management
+  ipv6 address <REDACTED-IPv6>/64
+icam monitor scale
+
+line console
+line vty
+boot nxos bootflash:/nxos.9.3.13.bin
+
+# Wipe switch
+switch# write erase
+Warning: This command will erase the startup-configuration.
+Do you wish to proceed anyway? (y/n)  [n] y
+
+# Reboot
+switch# reload
+This command will reboot the system. (y/n)?  [n] y
+2026 Jul 31 08:16:13 switch %$ VDC-1 %$ %PLATFORM-2-PFM_SYSTEM_RESET: Manual system restart from Command Line Interface
+
+CISCO SWITCH Ver 8.39
+
+CISCO SWITCH Ver 8.39
+[... 3 lines of boot/driver output trimmed ...]
+Time: 7/31/2026  8:16:55
+Booting from Primary Bios
+[... 12 lines of boot/driver output trimmed ...]
+
+[... 8 lines of boot/driver output trimmed ...]
+Standalone chassis
+check_bootmode: grub: Continue grub
+Trying to read config file /boot/grub/menu.lst.local from (hd0,4)
+ Filesystem type is ext2fs, partition type 0x83
+
+Booting bootflash:/nxos.9.3.13.bin ...
+
+Security Lock
+Booting bootflash:/nxos.9.3.13.bin
+Trying diskboot
+ Filesystem type is ext2fs, partition type 0x83
+IOFPGA ID: 1326395
+Image valid
+
+
+Image Signature verification was Successful.
+
+Boot Time: 7/31/2026  8:17:20
+
+Security Lock
+done
+INIT: version 2.88 booting
+Total size needed in bootflash is 112392
+check bootflash : OK
+Total size needed in bootflash is 41344
+check bootflash : OK
+[... 11 lines of boot/driver output trimmed ...]
+        Model Number:       Micron_M600_MTFDDAT064MBF
+        Serial Number:      <REDACTED>
+        Firmware Revision:  MC04
+[... 6 lines of boot/driver output trimmed ...]
+done.
+[... 16 lines of boot/driver output trimmed ...]
+/
+[... 24 lines of boot/driver output trimmed ...]
+Starting mcelog daemon
+INIT: Entering runlevel: 3
+Running S93thirdparty-script...
+/etc/init.d/rc:
+done
+done
+ethernet switching mode Fri Jul 31 08:17:54 UTC 2026
+Jul 31 08:17:57 %FW_APP-2-FIRMWARE_IMAGE_LOAD_SUCCESS No Firmware needed for Non SR card.
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-PS_FAIL: Power supply 1 failed or shut down (Serial number <REDACTED-SERIAL>)
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-PS_OK: Power supply 2 ok (Serial number <REDACTED-SERIAL>)
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-PS_FANOK: Fan in Power supply 2 ok
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-PS_ABSENT: Power supply 1 is absent/shutdown, ps-redundancy might be affected
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-PS_RED_MODE_CHG: Power supply operational redundancy mode changed to non-redundant
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-FANMOD_FAN_OK: Fan module 1 (Fan1(sys_fan1) fan) ok
+2026 Jul 31 08:18:01  %$ VDC-1 %$ %PLATFORM-2-FANMOD_FAN_OK: Fan module 2 (Fan2(sys_fan2) fan) ok
+2026 Jul 31 08:18:01  %$ VDC-1 %$  %USER-2-SYSTEM_MSG: <<%USBHSD-2-MOUNT>> logflash: online  - usbhsd
+2026 Jul 31 08:18:03  %$ VDC-1 %$ netstack: Registration with cli server complete
+2026 Jul 31 08:18:14  %$ VDC-1 %$ %USER-2-SYSTEM_MSG: ssnmgr_app_init called on ssnmgr up - aclmgr
+2026 Jul 31 08:18:21  %$ VDC-1 %$ %USER-0-SYSTEM_MSG: end of default policer - copp
+2026 Jul 31 08:18:21  %$ VDC-1 %$ %COPP-2-COPP_NO_POLICY: Control-plane is unprotected.
+2026 Jul 31 08:18:23  %$ VDC-1 %$ %CARDCLIENT-2-FPGA_BOOT_PRIMARY: IOFPGA booted from Primary
+2026 Jul 31 08:18:23  %$ VDC-1 %$ %CARDCLIENT-2-FPGA_BOOT_PRIMARY: MIFPGA booted from Primary
+2026 Jul 31 08:18:25  %$ VDC-1 %$ %VDC_MGR-2-VDC_ONLINE: vdc 1 has come online
+Waiting for system online status before starting POAP ...
+Waiting for system online status before starting POAP ...
+2026 Jul 31 08:19:27 switch %$ VDC-1 %$ %ASCII-CFG-2-CONF_CONTROL: System ready
+Starting Auto Provisioning ...
+Done
+
+
+Abort Power On Auto Provisioning [yes - continue with normal setup, skip - bypass password and basic configuration, no - continue with Power On Auto Provisioning] (yes/skip/no)[no]: 2026 Jul 31 08:19:30 switch %$ VDC-1 %$ %POAP-2-POAP_INITED: [<REDACTED-SERIAL>-XX:XX:XX:XX:XX:XX] - POAP process initialized
+2026 Jul 31 08:19:48 switch %$ VDC-1 %$ %POAP-2-POAP_INFO: [<REDACTED-SERIAL>-XX:XX:XX:XX:XX:XX] - USB Initializing Success
+2026 Jul 31 08:19:48 switch %$ VDC-1 %$ %POAP-2-POAP_INFO: [<REDACTED-SERIAL>-XX:XX:XX:XX:XX:XX] - USB disk not detected
+2026 Jul 31 08:19:48 switch %$ VDC-1 %$ %POAP-2-POAP_INFO: [<REDACTED-SERIAL>-XX:XX:XX:XX:XX:XX] - USB disk not detected (message repeated 1 time)
+2026 Jul 31 08:19:48 switch %$ VDC-1 %$ poap: DYNAMIC BREAKOUT - START
+2026 Jul 31 08:20:07 switch %$ VDC-1 %$ poap: Waiting 8 seconds for links to come up...
+2026 Jul 31 08:20:15 switch %$ VDC-1 %$ poap: Doing selective breakout on module 1 for map 10g-4x
+
+
+Abort Power On Auto Provisioning [yes - continue with normal setup, skip - bypass password and basic configuration, no - continue with Power On Auto Provisioning] (yes/skip/no)[no]: yes
+Disabling POAP.......Disabling POAP
+2026 Jul 31 08:21:46 switch %$ VDC-1 %$ poap: Waiting 8 seconds for links to come up after breakout...
+2026 Jul 31 08:21:54 switch %$ VDC-1 %$ poap: Aborting POAP
+2026 Jul 31 08:21:54 switch %$ VDC-1 %$ poap: Rolling back, please wait... (This may take 5-15 minutes)
+
+
+         ---- System Admin Account Setup ----
+
+# Set permanent password
+Do you want to enforce secure password standard (yes/no) [y]: y
+
+  Enter the password for "admin":
+  Confirm the password for "admin":
+
+         ---- Basic System Configuration Dialog VDC: 1 ----
+
+This setup utility will guide you through the basic configuration of
+the system. Setup configures only enough connectivity for management
+of the system.
+
+Please register Cisco Nexus9000 Family devices promptly with your
+supplier. Failure to register may affect response times for initial
+service calls. Nexus9000 devices must be registered to receive
+entitled support services.
+
+Press Enter at anytime to skip a dialog. Use ctrl-c at anytime
+to skip the remaining dialogs.
+
+ Would you like to enter the basic configuration dialog (yes/no): no
+
+2026 Jul 31 08:23:16 switch %$ VDC-1 %$ %COPP-2-COPP_POLICY: Control-Plane is protected with policy copp-system-p-policy-strict.
+
+
+# Log in
+User Access Verification
+ login: admin
+Password:
+
+Cisco Nexus Operating System (NX-OS) Software
+[... 9 lines of boot/driver output trimmed ...]
+the GNU General Public License (GPL) version 2.0 or
+[... 8 lines of boot/driver output trimmed ...]
+switch# conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+switch(config)# vrf context management
+switch(config-vrf)# ip route 0.0.0.0/0 192.168.0.1
+switch(config-vrf)# exit
+switch(config)# int mgmt0
+switch(config-if)# vrf member management
+switch(config-if)# ip add 192.168.0.253/24
+switch(config-if)# no shutdown
+switch(config-if)# exit
+switch(config)# feature ssh
+switch(config)# copy running-config startup-config
+[########################################] 100%
+Copy complete, now saving to disk (please wait)...
+Copy complete.
+switch(config)# ssh key rsa 2048 force
+switch(config)# copy run start
+[########################################] 100%
+Copy complete, now saving to disk (please wait)...
+Copy complete.
+switch(config)# exit
+switch# exit
+
+# Disconnect serial and start configuring via SSH
+$ ssh admin@192.168.0.253
+User Access Verification
+(admin@192.168.0.253) Password:
+
+Cisco Nexus Operating System (NX-OS) Software
+[... 3 lines of boot/driver output trimmed ...]
+(...)
+switch#
+switch# conf t
+Enter configuration commands, one per line. End with CNTL/Z.
+switch(config)# Nexus-C3164Q-40GE-R2
+Nexus-C3164Q-40GE-R2(config)# feature interface-vlan
+Nexus-C3164Q-40GE-R2(config)# feature lldp
+Nexus-C3164Q-40GE-R2(config)# vlan 100
+Nexus-C3164Q-40GE-R2(config-vlan)# name DATA_PLANE
+Nexus-C3164Q-40GE-R2(config-vlan)# exit
+Nexus-C3164Q-40GE-R2(config)# vlan 999
+Nexus-C3164Q-40GE-R2(config-vlan)# name KT_WAN
+Nexus-C3164Q-40GE-R2(config-vlan)# exit
+Nexus-C3164Q-40GE-R2(config)# int vlan100
+Nexus-C3164Q-40GE-R2(config-if)# description Data Plane GW for Rack 2 Servers
+Nexus-C3164Q-40GE-R2(config-if)# ip add 192.168.100.2/24
+Nexus-C3164Q-40GE-R2(config-if)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if)# feature interface-vlan
+Nexus-C3164Q-40GE-R2(config)# int vlan999
+Nexus-C3164Q-40GE-R2(config-if)# description KT Public WAN
+Nexus-C3164Q-40GE-R2(config-if)# ip add dhcp
+Warning: Disable ip dhcp relay if enabled.
+Nexus-C3164Q-40GE-R2(config-if)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if)# int Eth1/2
+Nexus-C3164Q-40GE-R2(config-if)# description Uplink to TP-Link SG3210X-M2
+Nexus-C3164Q-40GE-R2(config-if)# switchport
+Nexus-C3164Q-40GE-R2(config-if)# switchport mode access
+Nexus-C3164Q-40GE-R2(config-if)# switchport access vlan 999
+Nexus-C3164Q-40GE-R2(config-if)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if)# int Eth1/9-32
+Nexus-C3164Q-40GE-R2(config-if-range)# description Server Data Plane (connects to eno49)
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport mode access
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport access vlan 100
+Nexus-C3164Q-40GE-R2(config-if-range)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if-range)# exit
+Nexus-C3164Q-40GE-R2(config)# feature scp-server
+Nexus-C3164Q-40GE-R2(config)# ip access-list NO_PUBLIC_SSH
+Nexus-C3164Q-40GE-R2(config-acl)# permit tcp 192.168.0.0/24 any eq 22
+Nexus-C3164Q-40GE-R2(config-acl)# deny tcp any any eq 22
+Nexus-C3164Q-40GE-R2(config-acl)# permit ip any any
+Nexus-C3164Q-40GE-R2(config-acl)# exit
+Nexus-C3164Q-40GE-R2(config)# int vlan999
+Nexus-C3164Q-40GE-R2(config-if)# ip access-group NO_PUBLIC_SSH in
+Nexus-C3164Q-40GE-R2(config-if)# exit
+Nexus-C3164Q-40GE-R2(config)# exit
+Nexus-C3164Q-40GE-R2# copy run start
+[########################################] 100%
+Copy complete, now saving to disk (please wait)...
+Copy complete.
+Nexus-C3164Q-40GE-R2# exit
+Connection to 192.168.0.253 closed.
+
+$ ssh admin@192.168.0.253 "show startup-config" > ./Nexus-C3164Q-40GE-R2_config.cfg
+User Access Verification
+(admin@192.168.0.253) Password:
+$ cat ./Nexus-C3164Q-40GE-R2_config.cfg
+
+!Command: show startup-config
+!Time: Mon Aug  3 08:04:55 2026
+!Startup config saved at: Mon Aug  3 08:01:16 2026
+
+version 9.3(13) Bios:version 08.39
+hostname Nexus-C3164Q-40GE-R2
+vdc Nexus-C3164Q-40GE-R2 id 1
+  limit-resource vlan minimum 16 maximum 4094
+  limit-resource vrf minimum 2 maximum 4096
+  limit-resource port-channel minimum 0 maximum 511
+  limit-resource u4route-mem minimum 248 maximum 248
+  limit-resource u6route-mem minimum 96 maximum 96
+  limit-resource m4route-mem minimum 58 maximum 58
+  limit-resource m6route-mem minimum 8 maximum 8
+
+feature scp-server
+feature interface-vlan
+feature lldp
+
+username admin password 5 <REDACTED-HASH>  role network-admin
+ssh key rsa 2048
+ip domain-lookup
+ip name-server 168.126.63.1
+ip access-list NO_PUBLIC_SSH
+  10 permit tcp 192.168.0.0/24 any eq 22
+  20 deny tcp any any eq 22
+  30 permit ip any any
+copp profile strict
+snmp-server user admin network-admin auth md5 <REDACTED> priv <REDACTED> localizedV2key
+rmon event 1 log trap public description FATAL(1) owner PMON@FATAL
+rmon event 2 log trap public description CRITICAL(2) owner PMON@CRITICAL
+rmon event 3 log trap public description ERROR(3) owner PMON@ERROR
+rmon event 4 log trap public description WARNING(4) owner PMON@WARNING
+rmon event 5 log trap public description INFORMATION(5) owner PMON@INFO
+
+ip route 0.0.0.0/0 A.B.C.1
+vlan 1,100,999
+vlan 100
+  name DATA_PLANE
+vlan 999
+  name KT_WAN
+
+vrf context management
+  ip route 0.0.0.0/0 192.168.0.1
+  ipv6 route ::/0 <REDACTED-IPv6>
+
+interface Vlan1
+
+interface Vlan100
+  description Data Plane GW for Rack 2 Servers
+  no shutdown
+  ip address 192.168.100.2/24
+
+interface Vlan999
+  description KT Public WAN
+  no shutdown
+  ip address dhcp
+  ip access-group NO_PUBLIC_SSH in
+
+interface Ethernet1/1
+
+interface Ethernet1/2
+  description Uplink to TP-Link SG3210X-M2
+  switchport
+  switchport access vlan 999
+  no shutdown
+
+interface Ethernet1/3
+
+interface Ethernet1/4
+
+interface Ethernet1/5
+
+interface Ethernet1/6
+
+interface Ethernet1/7
+
+interface Ethernet1/8
+
+interface Ethernet1/9
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/10
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/11
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/12
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/13
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/14
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/15
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/16
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/17
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/18
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/19
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/20
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/21
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/22
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/23
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/24
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/25
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/26
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/27
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/28
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/29
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/30
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/31
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/32
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/33
+
+interface Ethernet1/34
+
+interface Ethernet1/35
+
+interface Ethernet1/36
+
+interface Ethernet1/37
+
+interface Ethernet1/38
+
+interface Ethernet1/39
+
+interface Ethernet1/40
+
+interface Ethernet1/41
+
+interface Ethernet1/42
+
+interface Ethernet1/43
+
+interface Ethernet1/44
+
+interface Ethernet1/45
+
+interface Ethernet1/46
+
+interface Ethernet1/47
+
+interface Ethernet1/48
+
+interface Ethernet1/49
+
+interface Ethernet1/50
+
+interface Ethernet1/51
+
+interface Ethernet1/52
+
+interface Ethernet1/53
+
+interface Ethernet1/54
+
+interface Ethernet1/55
+
+interface Ethernet1/56
+
+interface Ethernet1/57
+
+interface Ethernet1/58
+
+interface Ethernet1/59
+
+interface Ethernet1/60
+
+interface Ethernet1/61
+
+interface Ethernet1/62
+
+interface Ethernet1/63
+
+interface Ethernet1/64
+
+interface mgmt0
+  vrf member management
+  ip address 192.168.0.253/24
+  ipv6 address <REDACTED-IPv6>/64
+icam monitor scale
+
+line console
+line vty
+boot nxos bootflash:/nxos.9.3.13.bin
+
+
+$ cp ./Nexus-C3164Q-40GE-R2_config.cfg ./Nexus-C3164Q-40GE-R1_config.cfg
+
+# Change hostname, vdc, mgmt0 ip, gw ip, descriptions
+$ nano ./Nexus-C3164Q-40GE-R1_config.cfg
+
+------------------
+
+$ scp -O /mnt/c/Users/a/Documents/MSDC/nxos.9.3.16.bin admin@192.168.0.253:bootflash:
+User Access Verification
+(admin@192.168.0.253) Password:
+nxos.9.3.16.bin        100% 1963MB   3.4MB/s   09:39
+
+$ ssh admin@192.168.0.253
+User Access Verification
+(admin@192.168.0.253) Password:
+
+Nexus-C3164Q-40GE-R2# show install all impact nxos bootflash:nxos.9.3.16.bin
+Installer will perform impact only check. Please wait.
+
+Verifying image bootflash:/nxos.9.3.16.bin for boot variable "nxos".
+[####################] 100% -- SUCCESS
+
+Verifying image type.
+[####################] 100% -- SUCCESS
+
+Preparing "nxos" version info using image bootflash:/nxos.9.3.16.bin.
+[####################] 100% -- SUCCESS
+
+Preparing "bios" version info using image bootflash:/nxos.9.3.16.bin.
+[####################] 100% -- SUCCESS
+
+Performing module support checks.
+[####################] 100% -- SUCCESS
+
+Notifying services about system upgrade.
+[####################] 100% -- SUCCESS
+
+
+Compatibility check is done:
+Module  bootable          Impact  Install-type  Reason
+------  --------  --------------  ------------  ------
+     1       yes      disruptive         reset  default upgrade is not hitless
+
+
+Images will be upgraded according to following table:
+Module       Image                  Running-Version(pri:alt)           New-Version  Upg-Required
+------  ----------  ----------------------------------------  --------------------  ------------
+     1        nxos                                   9.3(13)               9.3(16)           yes
+     1        bios     v08.39(04/04/2021):v08.06(09/10/2014)    v08.41(11/27/2024)           yes
+
+--------
+
+Nexus-C3164Q-40GE-R2(config)# feature lacp
+Nexus-C3164Q-40GE-R2(config)# int E1/3-4
+Nexus-C3164Q-40GE-R2(config-if-range)# description Physical Link from Nexus to Netscaler
+Nexus-C3164Q-40GE-R2(config-if-range)# channel-group 10 mode active
+Nexus-C3164Q-40GE-R2(config-if-range)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if-range)# int port-channel 10
+Nexus-C3164Q-40GE-R2(config-if)# description LACP ROAS Trunk to Citrix Netscaler
+Nexus-C3164Q-40GE-R2(config-if)# switchport
+Nexus-C3164Q-40GE-R2(config-if)# switchport mode trunk
+Nexus-C3164Q-40GE-R2(config-if)# switchport trunk allowed vlan 100,999
+Nexus-C3164Q-40GE-R2(config-if)# spanning-tree port type edge trunk
+Edge port type (portfast) should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc...  to this
+ interface when edge port type (portfast) is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+
+Nexus-C3164Q-40GE-R2(config-if)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if)# no ip route 0.0.0.0/0 A.B.C.1
+Nexus-C3164Q-40GE-R2(config)# ip route 0.0.0.0/0 192.168.100.90
+Nexus-C3164Q-40GE-R2(config)# int vlan100
+Nexus-C3164Q-40GE-R2(config-if)# no ip add 192.168.100.2/24
+Nexus-C3164Q-40GE-R2(config-if)# ip add 192.168.100.200/24
+Nexus-C3164Q-40GE-R2(config-if)# int vlan999
+Nexus-C3164Q-40GE-R2(config-if)# no ip add dhcp
+Nexus-C3164Q-40GE-R2(config-if)# int E1/47-48
+Nexus-C3164Q-40GE-R2(config-if-range)# description Physical Link from Nexus to ZT Storage Server
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport mode access
+Nexus-C3164Q-40GE-R2(config-if-range)# switchport access vlan 100
+Nexus-C3164Q-40GE-R2(config-if-range)# spanning-tree port type edge
+Edge port type (portfast) should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc...  to this
+ interface when edge port type (portfast) is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+Edge Port Type (Portfast) has been configured on Ethernet1/47 but will only
+ have effect when the interface is in a non-trunking mode.
+
+Edge port type (portfast) should only be enabled on ports connected to a single
+ host. Connecting hubs, concentrators, switches, bridges, etc...  to this
+ interface when edge port type (portfast) is enabled, can cause temporary bridging loops.
+ Use with CAUTION
+
+Edge Port Type (Portfast) has been configured on Ethernet1/47 but will only
+ have effect when the interface is in a non-trunking mode.
+
+Nexus-C3164Q-40GE-R2(config-if-range)# no shutdown
+Nexus-C3164Q-40GE-R2(config-if-range)# exit
+Nexus-C3164Q-40GE-R2(config)# exit
+Nexus-C3164Q-40GE-R2# copy run start
+[########################################] 100%
+Copy complete, now saving to disk (please wait)...
+Copy complete.
+
+Nexus-C3164Q-40GE-R2# show run
+!Command: show running-config
+!Running configuration last done at: Fri Aug  7 01:17:35 2026
+!Time: Fri Aug  7 01:17:41 2026
+
+version 9.3(16) Bios:version 08.41
+hostname Nexus-C3164Q-40GE-R2
+vdc Nexus-C3164Q-40GE-R2 id 1
+  limit-resource vlan minimum 16 maximum 4094
+  limit-resource vrf minimum 2 maximum 4096
+  limit-resource port-channel minimum 0 maximum 511
+  limit-resource u4route-mem minimum 248 maximum 248
+  limit-resource u6route-mem minimum 96 maximum 96
+  limit-resource m4route-mem minimum 58 maximum 58
+  limit-resource m6route-mem minimum 8 maximum 8
+
+feature scp-server
+feature interface-vlan
+feature lacp
+feature lldp
+
+username admin password 5 <REDACTED-HASH>  role network-admin
+ssh key rsa 2048
+ip domain-lookup
+ip access-list NO_PUBLIC_SSH
+  10 permit tcp 192.168.0.0/24 any eq 22
+  20 deny tcp any any eq 22
+  30 permit ip any any
+copp profile strict
+snmp-server user admin network-admin auth md5 <REDACTED> priv <REDACTED>
+EE39 localizedV2key
+rmon event 1 log trap public description FATAL(1) owner PMON@FATAL
+rmon event 2 log trap public description CRITICAL(2) owner PMON@CRITICAL
+rmon event 3 log trap public description ERROR(3) owner PMON@ERROR
+rmon event 4 log trap public description WARNING(4) owner PMON@WARNING
+rmon event 5 log trap public description INFORMATION(5) owner PMON@INFO
+
+ip route 0.0.0.0/0 192.168.100.90
+vlan 1,100,999
+vlan 100
+  name DATA_PLANE
+vlan 999
+  name KT_WAN
+
+vrf context management
+  ip route 0.0.0.0/0 192.168.0.1
+  ipv6 route ::/0 <REDACTED-IPv6>
+
+interface Vlan1
+
+interface Vlan100
+  description Data Plane GW for Rack 2 Servers
+  no shutdown
+  ip address 192.168.100.200/24
+
+interface Vlan999
+  description KT Public WAN
+  no shutdown
+  ip access-group NO_PUBLIC_SSH in
+
+interface port-channel10
+  description LACP ROAS Trunk to Citrix Netscaler
+  switchport
+  switchport mode trunk
+  switchport trunk allowed vlan 100,999
+  spanning-tree port type edge trunk
+
+interface Ethernet1/1
+
+interface Ethernet1/2
+  description Uplink to TP-Link SG3210X-M2
+  switchport
+  switchport access vlan 999
+  no shutdown
+
+interface Ethernet1/3
+  description Physical Link from Nexus to Netscaler
+  switchport
+  switchport mode trunk
+  switchport trunk allowed vlan 100,999
+  channel-group 10 mode active
+  no shutdown
+
+interface Ethernet1/4
+  description Physical Link from Nexus to Netscaler
+  switchport
+  switchport mode trunk
+  switchport trunk allowed vlan 100,999
+  channel-group 10 mode active
+  no shutdown
+
+interface Ethernet1/5
+
+interface Ethernet1/6
+
+interface Ethernet1/7
+
+interface Ethernet1/8
+
+interface Ethernet1/9
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/10
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/11
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/12
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/13
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/14
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/15
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/16
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/17
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/18
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/19
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/20
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/21
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/22
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/23
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/24
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/25
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/26
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/27
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/28
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/29
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/30
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/31
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/32
+  description Server Data Plane (connects to eno49)
+  switchport
+  switchport access vlan 100
+  no shutdown
+
+interface Ethernet1/33
+
+interface Ethernet1/34
+
+interface Ethernet1/35
+
+interface Ethernet1/36
+
+interface Ethernet1/37
+
+interface Ethernet1/38
+
+interface Ethernet1/39
+
+interface Ethernet1/40
+
+interface Ethernet1/41
+
+interface Ethernet1/42
+
+interface Ethernet1/43
+
+interface Ethernet1/44
+
+interface Ethernet1/45
+
+interface Ethernet1/46
+
+interface Ethernet1/47
+  description Physical Link from Nexus to ZT Storage Server
+  switchport
+  switchport access vlan 100
+  spanning-tree port type edge
+  no shutdown
+
+interface Ethernet1/48
+  description Physical Link from Nexus to ZT Storage Server
+  switchport
+  switchport access vlan 100
+  spanning-tree port type edge
+  no shutdown
+
+interface Ethernet1/49
+
+interface Ethernet1/50
+
+interface Ethernet1/51
+
+interface Ethernet1/52
+
+interface Ethernet1/53
+
+interface Ethernet1/54
+
+interface Ethernet1/55
+
+interface Ethernet1/56
+
+interface Ethernet1/57
+
+interface Ethernet1/58
+
+interface Ethernet1/59
+
+interface Ethernet1/60
+
+interface Ethernet1/61
+
+interface Ethernet1/62
+
+interface Ethernet1/63
+
+interface Ethernet1/64
+
+interface mgmt0
+  vrf member management
+  ip address 192.168.0.253/24
+  ipv6 address <REDACTED-IPv6>/64
+icam monitor scale
+
+line console
+line vty
+boot nxos bootflash:/nxos.9.3.16.bin

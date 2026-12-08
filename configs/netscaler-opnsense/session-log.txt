@@ -1,0 +1,857 @@
+Citrix Netscaler MPX 11500 - installing OPNsense on fresh drives
+
+# Two 3.5 LFF 3TB SATA HDDs installed on slots 5 and 6, no preinstalled OS
+
+# Create OPNsense Live USB
+
+# Connect laptop to Netscaler's serial port, connect 0/2 to ipTIME for management
+
+# Turn on Tera Term with 9600 Baud rate
+
+# Turn on Netscaler
+
+# Press DEL to Enter BIOS, set OPNsense Live USB to highest priority
+
+# Save and reboot
+
+# Wait a long time to boot, as soon as garbled text appears, change to 115200 Baud rate
+
+ Speed : 2.40 GHz    Count : 2
+
+Press DEL to run Setup (F4 on Remote Keyboard)
+Press F12 if you want to boot from the network
+
+Initializing IPMI module, please wait. Done
+
+49144MB OK
+
+USB Device(s): 1 Keyboard, 1 Mouse, 1 Storage Device
+@(YAE
+Auto-Detecting 3rd Master..IDE Hard Disk
+[... 7 lines of boot/driver output trimmed ...]
+qix2: Using 2048 TX descriptors and 2048 RX descriptors
+[... 191 lines of boot/driver output trimmed ...]
+Trying to mount root from ufs:/dev/ufs/OPNsense_Install [ro,noatime]...
+[... 30 lines of boot/driver output trimmed ...]
+ada0 at ata4 bus 0 scbus2 target 0 lun 0
+ada0: <MB3000GVYZH HPG4> ACS-3 ATA SATA 3.x device
+ada0: Serial Number <REDACTED>
+ada0: 300.000MB/s transfers (SATA 2.x, UDMA5, PIO 8192bytes)
+ada0: 2861588MB (5860533168 512 byte sectors)
+ada1 at ata5 bus 0 scbus3 target 0 lun 0
+ada1: <MB3000GVYZH HPG4> ACS-3 ATA SATA 3.x device
+ada1: Serial Number <REDACTED>
+ada1: 300.000MB/s transfers (SATA 2.x, UDMA5, PIO 8192bytes)
+ada1: 2861588MB (5860533168 512 byte sectors)
+[... 6 lines of boot/driver output trimmed ...]
+GEOM: ada0: the secondary GPT header is not in the last LBA.
+GEOM: diskid/DISK-<REDACTED-SERIAL>: the secondary GPT header is not in the last LBA.
+GEOM: ada1: the secondary GPT header is not in the last LBA.
+GEOM: diskid/DISK-<REDACTED-SERIAL>: the secondary GPT header is not in the last LBA.
+Mounting filesystems...
+tunefs: soft updates set
+** /dev/ufs/OPNsense_Install
+FILE SYSTEM CLEAN; SKIPPING CHECKS
+clean, 92912 free (8 frags, 11613 blocks, 0.0% fragmentation)
+Setting hostuuid: <REDACTED>
+Setting hostid: <REDACTED>
+>>> Invoking import script 'importer'
+Press any key to start the configuration importer: .......
+Bootstrapping config.xml...done.
+Configuring crash dump device: /dev/null
+.ELF ldconfig path: /lib /usr/lib /usr/lib/compat /usr/local/lib /usr/local/lib/compat/pkg /usr/local/lib/compat/pkg /usr/local/lib/ipsec /usr/local/lib/perl5/5.42/mach/CORE
+32-bit compatibility ldconfig path:
+done.
+>>> Invoking early script 'upgrade'
+>>> Invoking early script 'configd'
+Starting configd.
+>>> Invoking early script 'templates'
+Generating configuration: templates...failed
+>>> Invoking early script 'carp'
+CARP event system: OK
+Launching the init system...done.
+Initializing..........done.
+Starting device manager...ioat0: <TBG IOAT Ch0> mem 0xdf3f0000-0xdf3f3fff irq 43 at device 22.0 on pci0
+[... 19 lines of boot/driver output trimmed ...]
+done.
+Configuring login behaviour...done.
+
+Default interfaces not found -- Running interface assignment option.
+
+Press any key to start the manual interface assignment: .......
+
+Do you want to configure LAGGs now? [y/N]: n
+Do you want to configure VLANs now? [y/N]: n
+
+Valid interfaces are:
+
+igb0             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb1             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb2             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb3             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb4             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb5             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb6             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb7             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+ix0              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix1              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix2              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFIlo0: link state changed to UP
+/SFP+)
+ix3              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+em0              XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+em1              XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+
+If you do not know the names of your interfaces, you may choose to use
+auto-detection. In that case, disconnect all interfaces now before
+hitting 'a' to initiate auto detection.
+
+Enter the WAN interface name or 'a' for auto-detection: igb1
+
+Enter the LAN interface name or 'a' for auto-detection
+NOTE: this enables full Firewalling/NAT mode.
+(or nothing if finished): igb0
+
+Enter the Optional interface 1 name or 'a' for auto-detection
+(or nothing if finished):
+
+The interfaces will be assigned as follows:
+
+WAN  -> igb1
+LAN  -> igb0
+
+Do you want to proceed? [y/N]: y
+
+Writing configuration...done.
+Configuring loopback interface...done.
+Configuring kernel modules...done.
+Setting up extended sysctls...done.
+Setting timezone: Etc/UTC
+Writing firmware settings: OPNsense
+Writing trust files...done.
+Scanning /usr/share/certs/untrusted for certificates...
+Scanning /usr/share/certs/trusted for certificates...
+Scanning /usr/local/share/certs for certificates...
+certctl: No changes to trust store were made.
+Writing trust bundles...done.
+Setting hostname: OPNsense.internal
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring system logging...done.
+Configuring firewall.......done.
+Configuring hardware interfaces...done.
+Configuring loopback interface...done.
+Configuring LAN interface...done.
+Configuring WAN interface...done.
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring firewall.......done.
+Configuring OpenSSH...done.
+Starting web GUI...done.
+Setting up routes...done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Configuring firewall.......done.
+Setting up gateway monitor...done.
+Syncing OpenVPN settings...done.
+Starting NTP service...done.
+Starting Unbound DNS...done.
+>>> Invoking start script 'newwanip'
+>>> Invoking start script 'freebsd'
+>>> Invoking start script 'syslog'
+>>> Invoking start script 'carp'
+>>> Invoking start script 'cron'
+Starting Cron: OK
+>>> Invoking start script 'openvpn'
+>>> Invoking start script 'sysctl'
+Service `sysctl' has been restarted.
+>>> Invoking start script 'beep'
+Root file system: /dev/ufs/OPNsense_Install
+Fri Aug  7 02:53:55 UTC 2026
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (igb0)      -> v4: 192.168.1.1/24
+ WAN (igb1)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+ SSH:   SHA256 <REDACTED> (ECDSA)
+ SSH:   SHA256 <REDACTED> (ED25519)
+ SSH:   SHA256 <REDACTED> (RSA)
+
+Welcome!  OPNsense is running in live mode from install media.  Please
+login as 'root' to continue in live mode, or as 'installer' to start the
+installation.  Use the default or previously-imported root password for
+both accounts.  Remote login via SSH is also enabled.
+
+FreeBSD/amd64 (OPNsense.internal) (ttyu0)
+
+login:
+
+
+    System: Configuration: Wizard
+
+    Welcome
+    General Information
+
+This wizard will guide you through the initial system configuration. The wizard may be stopped at any time by clicking the logo image at the top of the screen.
+
+
+ Hostname
+
+Domain
+
+Do not use 'local' as your internal domain name. It is reserved for and will interfere with mDNS (avahi, bonjour, etc.). Instead, use the special-use domain internal or home.arpa, also to avoid DNSSEC validation issues. E.g. internal, name.internal.
+
+Language
+
+
+Timezone
+
+
+DNS Servers
+
+
+Clear All    Copy    Paste    Text
+
+Override DNS
+
+  DNS [Unbound]
+Enable Resolver
+
+Enable DNSSEC Support
+
+Harden DNSSEC data
+
+
+	BIOS drive D: is disk1
+/
+  Port-02: No device detected
+  Port-03: No device detected
+  Port-04: Hard Disk, MB3000GVYZH
+
+
+                                                                           mote
+USB Device(s): 1 Keyboard, 1 Mouse
+Auto-detecting USB Mass Storage Devices ..
+00 USB mass storage devices found and configured.
+
+
+   Autoboot in 0 seconds. [Space] to pause
+[... 3 lines of boot/driver output trimmed ...]
+/etc/hostid size=0x25
+[... 15 lines of boot/driver output trimmed ...]
+/boot/entropy size=0x1000
+---<<BOOT>>---
+Copyright (c) 1992-2025 The FreeBSD Project.
+Copyright (c) 1979, 1980, 1983, 1986, 1988, 1989, 1991, 1992, 1993, 1994
+        The Regents of the University of California. All rights reserved.
+FreeBSD is a registered trademark of The FreeBSD Foundation.
+FreeBSD 15.1-RELEASE-p1 stable/26.7-n283674-12334a596709 SMP amd64
+FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)
+VT(vga): resolution 640x480
+CPU: Intel(R) Xeon(R) CPU           E5645  @ 2.40GHz (2400.18-MHz K8-class CPU)
+[... 10 lines of boot/driver output trimmed ...]
+ACPI APIC Table: <083013 APIC1901>
+[... 12 lines of boot/driver output trimmed ...]
+WARNING: Device "spkr" is Giant locked and may be deleted before FreeBSD 16.0.
+[... 348 lines of boot/driver output trimmed ...]
+ZFS filesystem version: 5
+ZFS storage pool version: features support (5000)
+Trying to mount root from zfs:zroot/ROOT/default []...
+ada0 at ahcich4 bus 0 scbus4 target 0 lun 0
+ada0: <MB3000GVYZH HPG4> ACS-3 ATA SATA 3.x device
+ada0: Serial Number <REDACTED>
+ada0: 300.000MB/s transfers (SATA 2.x, UDMA6, PIO 8192bytes)
+ada0: Command Queueing enabled
+ada0: 2861588MB (5860533168 512 byte sectors)
+ada1 at ahcich5 bus 0 scbus5 target 0 lun 0
+ada1: <MB3000GVYZH HPG4> ACS-3 ATA SATA 3.x device
+ada1: Serial Number <REDACTED>
+ada1: 300.000MB/s transfers (SATA 2.x, UDMA6, PIO 8192bytes)
+ada1: Command Queueing enabled
+ada1: 2861588MB (5860533168 512 byte sectors)
+[... 15 lines of boot/driver output trimmed ...]
+Mounting filesystems...
+[... 9 lines of boot/driver output trimmed ...]
+no pools available to import
+Setting hostuuid: <REDACTED>
+Setting hostid: <REDACTED>
+>>> Invoking import script 'importer'
+Configuring crash dump device: /dev/ada0p3
+swapon: adding /dev/ada0p3 as swap device
+swapon: adding /dev/ada1p3 as swap device
+.ELF ldconfig path: /lib /usr/lib /usr/lib/compat /usr/local/lib /usr/local/lib/compat/pkg /usr/local/lib/compat/pkg /usr/local/lib/ipsec /usr/local/lib/perl5/5.42/mach/CORE
+32-bit compatibility ldconfig path:
+done.
+>>> Invoking early script 'upgrade'
+>>> Invoking early script 'configd'
+Starting configd.
+>>> Invoking early script 'templates'
+Generating configuration: templates...done
+>>> Invoking early script 'carp'
+CARP event system: OK
+Launching the init system...done.
+Initializing..........done.
+Starting device manager...ioat0: <TBG IOAT Ch0> mem 0xdf3f0000-0xdf3f3fff irq 43 at device 22.0 on pci0
+[... 19 lines of boot/driver output trimmed ...]
+done.
+Configuring login behaviour...done.
+Configuring loopback interface..lo0: link state changed to UP
+.done.
+Configuring kernel modules...done.
+Setting up extended sysctls...done.
+Setting timezone: Etc/UTC
+Writing firmware settings: OPNsense
+Writing trust files...done.
+Scanning /usr/share/certs/untrusted for certificates...
+Scanning /usr/share/certs/trusted for certificates...
+Scanning /usr/local/share/certs for certificates...
+certctl: No changes to trust store were made.
+Writing trust bundles...done.
+Setting hostname: OPNsense.internal
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring system logging...done.
+Configuring firewall.......done.
+Configuring hardware interfaces...done.
+Configuring loopback interface...done.
+Configuring LAN interface...done.
+Configuring WAN interface...done.
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring firewall.......done.
+Starting web GUI...done.
+Setting up routes...done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Configuring firewall.......done.
+Setting up gateway monitor...done.
+Syncing OpenVPN settings...done.
+Starting NTP service...done.
+Starting Unbound DNS...done.
+>>> Invoking start script 'newwanip'
+>>> Invoking start script 'freebsd'
+Starting hostwatch.
+>>> Invoking start script 'syslog'
+>>> Invoking start script 'carp'
+>>> Invoking start script 'cron'
+Starting Cron: OK
+>>> Invoking start script 'openvpn'
+>>> Invoking start script 'sysctl'
+Service `sysctl' has been restarted.
+>>> Invoking start script 'beep'
+Root file system: zroot/ROOT/default
+Fri Aug  7 04:29:29 UTC 2026
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (igb0)      -> v4: 192.168.1.1/24
+ WAN (igb1)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+FreeBSD/amd64 (OPNsense.internal) (ttyu0)
+
+login: root
+Password:
+Login incorrect
+login: admin
+Password:
+Login incorrect
+login: root
+Password:
+------------------------------------------------
+|       Hello, this is OPNsense 26.7           |           :::::::.
+|                                              |           :::::::::.
+|  Website:     https://opnsense.org/          |        :::        :::
+|  Handbook:    https://docs.opnsense.org/     |        :::        :::
+|  Forums:      https://forum.opnsense.org/    |        :::        :::
+|  Code:        https://github.com/opnsense    |         `:::::::::
+|  Reddit:      https://reddit.com/r/opnsense  |           `:::::::
+------------------------------------------------
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (igb0)      -> v4: 192.168.1.1/24
+ WAN (igb1)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: ^C
+FreeBSD/amd64 (OPNsense.internal) (ttyu0)
+
+login: 1
+Password:
+Login incorrect
+login: root
+Password:
+Last login: Fri Aug  7 04:30:13 on ttyu0
+------------------------------------------------
+|       Hello, this is OPNsense 26.7           |           :::::::.
+|                                              |           :::::::::.
+|  Website:     https://opnsense.org/          |        :::        :::
+|  Handbook:    https://docs.opnsense.org/     |        :::        :::
+|  Forums:      https://forum.opnsense.org/    |        :::        :::
+|  Code:        https://github.com/opnsense    |         `:::::::::
+|  Reddit:      https://reddit.com/r/opnsense  |           `:::::::
+------------------------------------------------
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (igb0)      -> v4: 192.168.1.1/24
+ WAN (igb1)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 1
+
+Do you want to configure LAGGs now? [y/N]: y
+
+LAGG-capable interfaces:
+
+igb0     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb1     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb2     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb3     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb4     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb5     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb6     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb7     XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+ix0      XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix1      XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix2      XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix3      XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+em0      XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+em1      XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+
+Enter the LAGG members to aggregate (or nothing if finished):
+
+Do you want to configure VLANs now? [y/N]: n
+
+Valid interfaces are:
+
+igb0             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb1             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb2             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb3             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb4             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb5             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb6             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+igb7             XX:XX:XX:XX:XX:XX Intel(R) PRO/1000 82576 (Dual SERDES)
+ix0              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix1              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix2              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+ix3              XX:XX:XX:XX:XX:XX Intel(R) X520 82599ES (SFI/SFP+)
+em0              XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+em1              XX:XX:XX:XX:XX:XX Intel(R) Gigabit CT 82574L
+
+If you do not know the names of your interfaces, you may choose to use
+auto-detection. In that case, disconnect all interfaces now before
+hitting 'a' to initiate auto detection.
+
+Enter the WAN interface name or 'a' for auto-detection: a
+
+Connect the WAN interface now and make sure that the link is up.
+Then press ENTER to continue.
+
+No link-up detected.
+
+Enter the WAN interface name or 'a' for auto-detection: igb0
+
+Enter the LAN interface name or 'a' for auto-detection
+NOTE: this enables full Firewalling/NAT mode.
+(or nothing if finished): em1
+
+Enter the Optional interface 1 name or 'a' for auto-detection
+(or nothing if finished): ix0
+
+Enter the Optional interface 2 name or 'a' for auto-detection
+(or nothing if finished): ix1
+
+Enter the Optional interface 3 name or 'a' for auto-detection
+(or nothing if finished): ix2
+
+Enter the Optional interface 4 name or 'a' for auto-detection
+(or nothing if finished): ix3
+
+Enter the Optional interface 5 name or 'a' for auto-detection
+(or nothing if finished):
+
+The interfaces will be assigned as follows:
+
+WAN  -> igb0
+LAN  -> em1
+OPT1 -> ix0
+OPT2 -> ix1
+OPT3 -> ix2
+OPT4 -> ix3
+
+Do you want to proceed? [y/N]: y
+
+Writing configuration...done.
+Configuring loopback interface...done.
+Configuring LAGG interfaces...done.
+Configuring OPT1 interface...done.
+Configuring OPT2 interface...done.
+Configuring OPT3 interface...done.
+Configuring OPT4 interface...done.
+Configuring LAN interface...done.
+Configuring WAN interface...done.
+Setting up routes...done.
+Setting up gateway monitor...done.
+Configuring firewall.......done.
+Starting Dnsmasq...done.
+Starting NTP service...done.
+Starting Unbound DNS...done.
+Starting web GUI...done.
+Syncing OpenVPN settings...done.
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (em1)       -> v4: 192.168.1.1/24
+ OPT1 (ix0)      ->
+ OPT2 (ix1)      ->
+ OPT3 (ix2)      ->
+ OPT4 (ix3)      ->
+ WAN (igb0)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 2
+
+Available interfaces:
+
+1 - LAN (em1 - static, idassoc6)
+2 - OPT1 (ix0)
+3 - OPT2 (ix1)
+4 - OPT3 (ix2)
+5 - OPT4 (ix3)
+6 - WAN (igb0 - dhcp, dhcp6)
+
+Enter the number of the interface to configure: 1
+
+Configure IPv4 address LAN interface via DHCP? [y/N] y
+
+Configure IPv6 address LAN interface via WAN tracking? [Y/n] n
+Configure IPv6 address LAN interface via DHCP6? [y/N] n
+
+Enter the new LAN IPv6 address. Press <ENTER> for none:
+>
+
+Do you want to change the web GUI protocol from HTTPS to HTTP? [y/N] n
+Do you want to generate a new self-signed web GUI certificate? [y/N] y
+Restore web GUI access defaults? [y/N] y
+
+Writing configuration...done.
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring LAN interface...done.
+Setting up routes for lan...done.
+Setting up gateway monitor for LAN_DHCP...done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Configuring firewall.......done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Starting web GUI...done.
+
+You can now access the web GUI by opening
+the following URL in your web browser:
+
+    https://192.168.1.250
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (em1)       -> v4/DHCP4: 192.168.1.250/24
+ OPT1 (ix0)      ->
+ OPT2 (ix1)      ->
+ OPT3 (ix2)      ->
+ OPT4 (ix3)      ->
+ WAN (igb0)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 2
+
+Available interfaces:
+
+1 - LAN (em1 - dhcp)
+2 - OPT1 (ix0)
+3 - OPT2 (ix1)
+4 - OPT3 (ix2)
+5 - OPT4 (ix3)
+6 - WAN (igb0 - dhcp, dhcp6)
+
+Enter the number of the interface to configure: 1
+
+Configure IPv4 address LAN interface via DHCP? [y/N] y
+
+Configure IPv6 address LAN interface via WAN tracking? [Y/n] n
+Configure IPv6 address LAN interface via DHCP6? [y/N] n
+
+Enter the new LAN IPv6 address. Press <ENTER> for none:
+>
+
+Do you want to change the web GUI protocol from HTTPS to HTTP? [y/N] n
+Do you want to generate a new self-signed web GUI certificate? [y/N] y
+Restore web GUI access defaults? [y/N] y
+
+Writing configuration...done.
+Generating /etc/resolv.conf...done.
+Generating /etc/hosts...done.
+Configuring LAN interface...done.
+Setting up routes for lan...done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Configuring firewall.......done.
+Starting Dnsmasq...done.
+Starting Unbound DNS...done.
+Starting web GUI...done.
+
+You can now access the web GUI by opening
+the following URL in your web browser:
+
+    https://192.168.0.250
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (em1)       -> v4/DHCP4: 192.168.0.250/24
+ OPT1 (ix0)      ->
+ OPT2 (ix1)      ->
+ OPT3 (ix2)      ->
+ OPT4 (ix3)      ->
+ WAN (igb0)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 8
+
+root@OPNsense:~ # lsblk
+lsblk: Command not found.
+root@OPNsense:~ # ls
+.cshrc          .login_conf     .mailrc         .rnd            .vimrc
+.login          .mail_aliases   .profile        .shrc
+root@OPNsense:~ # ipmitool lan print1
+ipmitool: Command not found.
+root@OPNsense:~ # ipmitool lan print 1
+ipmitool: Command not found.
+root@OPNsense:~ # lsblk
+lsblk: Command not found.
+root@OPNsense:~ # ls
+.cshrc          .login_conf     .mailrc         .rnd            .vimrc
+.login          .mail_aliases   .profile        .shrc
+root@OPNsense:~ # exit
+exit
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (em1)       -> v4/DHCP4: 192.168.0.250/24
+ OPT1 (ix0)      ->
+ OPT2 (ix1)      ->
+ OPT3 (ix2)      ->
+ OPT4 (ix3)      ->
+ WAN (igb0)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 7
+
+
+Enter a host name or IP address: 1.1.1.1
+
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: icmp_seq=0 ttl=56 time=8.657 ms
+64 bytes from 1.1.1.1: icmp_seq=1 ttl=56 time=8.473 ms
+64 bytes from 1.1.1.1: icmp_seq=2 ttl=56 time=8.445 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 8.445/8.525/8.657/0.094 ms
+
+Press ENTER to continue.
+
+
+*** OPNsense.internal: OPNsense 26.7 (amd64) ***
+
+ LAN (em1)       -> v4/DHCP4: 192.168.0.250/24
+ OPT1 (ix0)      ->
+ OPT2 (ix1)      ->
+ OPT3 (ix2)      ->
+ OPT4 (ix3)      ->
+ WAN (igb0)      ->
+
+ HTTPS: SHA256 <REDACTED>
+               <REDACTED>
+
+  0) Logout                              7) Ping host
+  1) Assign interfaces                   8) Shell
+  2) Set interface IP address            9) pfTop
+  3) Reset the root password            10) Firewall log
+  4) Reset to factory defaults          11) Reload all services
+  5) Power off system                   12) Update from console
+  6) Reboot system                      13) Restore a backup
+
+Enter an option: 8
+
+root@OPNsense:~ # pkg instlal -y ipmitool
+pkg: unknown command: instlal
+
+For more information on available commands and options see 'pkg help'.
+root@OPNsense:~ # pkg install -y ipmitool
+Updating OPNsense repository catalogue...
+Fetching meta.conf: 100%    179 B   0.2kB/s    00:01
+Fetching data.pkg: 100%  327 KiB 334.7kB/s    00:01
+Processing entries: 100%
+OPNsense repository update completed. 928 packages processed.
+All repositories are up to date.
+Updating database digests format: 100%
+The following 1 package(s) will be affected (of 0 checked):
+
+New packages to be INSTALLED:
+        ipmitool: 1.8.19_3 [OPNsense]
+
+Number of packages to be installed: 1
+
+The process will require 6 MiB more space.
+2 MiB to be downloaded.
+[1/1] Fetching ipmitool-1.8.19_3.pkg: 100%    2 MiB   1.0MB/s    00:02
+[1/1] Installing ipmitool-1.8.19_3...
+[1/1] Extracting ipmitool-1.8.19_3: 100%
+root@OPNsense:~ # ipmitool lan print 1
+Could not open device at /dev/ipmi0 or /dev/ipmi/0 or /dev/ipmidev/0: No such file or directory
+root@OPNsense:~ # ipmitool lan print 2
+Could not open device at /dev/ipmi0 or /dev/ipmi/0 or /dev/ipmidev/0: No such file or directory
+root@OPNsense:~ # ipmitool lan print
+Could not open device at /dev/ipmi0 or /dev/ipmi/0 or /dev/ipmidev/0: No such file or directory
+root@OPNsense:~ # ls /dev/ipmi*
+ls: No match.
+root@OPNsense:~ #
+root@OPNsense:~ # kldload ipmi
+ipmi0: <IPMI System Interface> on isa0
+ipmi0: KCS mode found at io 0xca2 alignment 0x1 on isa
+ipmi0: IPMI device rev. 1, firmware rev. 3.39, version 2.0, device support mask 0xbf
+ipmi0: Number of channels 2
+ipmi0: Attached watchdog
+ipmi0: Establishing power cycle handler
+root@OPNsense:~ # ipmitool lan print 1
+Set in Progress         : Set Complete
+Auth Type Support       : NONE MD2 MD5 PASSWORD
+Auth Type Enable        : Callback : MD2 MD5 PASSWORD
+                        : User     : MD2 MD5 PASSWORD
+                        : Operator : MD2 MD5 PASSWORD
+                        : Admin    : MD2 MD5 PASSWORD
+                        : OEM      : MD2 MD5 PASSWORD
+IP Address Source       : Static Address
+IP Address              : 192.168.1.3
+Subnet Mask             : 255.255.255.0
+MAC Address             : XX:XX:XX:XX:XX:XX
+SNMP Community String   : public
+IP Header               : TTL=0x00 Flags=0x00 Precedence=0x00 TOS=0x00
+BMC ARP Control         : ARP Responses Enabled, Gratuitous ARP Disabled
+Default Gateway IP      : 0.0.0.0
+Default Gateway MAC     : XX:XX:XX:XX:XX:XX
+Backup Gateway IP       : 0.0.0.0
+Backup Gateway MAC      : XX:XX:XX:XX:XX:XX
+802.1q VLAN ID          : Disabled
+802.1q VLAN Priority    : 0
+RMCP+ Cipher Suites     : 1,2,3,6,7,8,11,12,17
+Cipher Suite Priv Max   : aaaaXXaaaXXaaXX
+                        :     X=Cipher Suite Unused
+                        :     c=CALLBACK
+                        :     u=USER
+                        :     o=OPERATOR
+                        :     a=ADMIN
+                        :     O=OEM
+Bad Password Threshold  : Not Available
+root@OPNsense:~ # ipmitool lan print 2
+Invalid channel: 2
+root@OPNsense:~ # ipmitool lan print 0
+Invalid channel: 0
+root@OPNsense:~ # ipmitool lan set 1 ipsrc dhcp
+root@OPNsense:~ # ipmitool lan print 1
+Set in Progress         : Set Complete
+Auth Type Support       : NONE MD2 MD5 PASSWORD
+Auth Type Enable        : Callback : MD2 MD5 PASSWORD
+                        : User     : MD2 MD5 PASSWORD
+                        : Operator : MD2 MD5 PASSWORD
+                        : Admin    : MD2 MD5 PASSWORD
+                        : OEM      : MD2 MD5 PASSWORD
+IP Address Source       : DHCP Address
+IP Address              : 192.168.0.251
+Subnet Mask             : 255.255.255.0
+MAC Address             : XX:XX:XX:XX:XX:XX
+SNMP Community String   : public
+IP Header               : TTL=0x00 Flags=0x00 Precedence=0x00 TOS=0x00
+BMC ARP Control         : ARP Responses Enabled, Gratuitous ARP Disabled
+Default Gateway IP      : 192.168.0.1
+Default Gateway MAC     : XX:XX:XX:XX:XX:XX
+Backup Gateway IP       : 0.0.0.0
+Backup Gateway MAC      : XX:XX:XX:XX:XX:XX
+802.1q VLAN ID          : Disabled
+802.1q VLAN Priority    : 0
+RMCP+ Cipher Suites     : 1,2,3,6,7,8,11,12,17
+Cipher Suite Priv Max   : aaaaXXaaaXXaaXX
+                        :     X=Cipher Suite Unused
+                        :     c=CALLBACK
+                        :     u=USER
+                        :     o=OPERATOR
+                        :     a=ADMIN
+                        :     O=OEM
+Bad Password Threshold  : Not Available
+root@OPNsense:~ #
